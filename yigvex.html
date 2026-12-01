@@ -2688,9 +2688,18 @@
 
        ========================================================================= */
 
-    // Web yapılandırması aynı sitedeki giriş servisinden alınır.
-    // Erişim kodları, hesap parolaları ve özel anahtarlar bu dosyada tutulmaz.
-    let FIREBASE_CONFIG = null, FIREBASE_URL = '', FIREBASE_EMULATOR_NAMESPACE = '';
+    // GitHub Pages: Firebase web configuration is public; owner secrets are not.
+    const FIREBASE_CONFIG = Object.freeze({
+  "apiKey": "AIzaSyDObuxbaZ6xIF2oBYsYPYnIh_HsMfEuqIU",
+  "authDomain": "yigitqwc-games.firebaseapp.com",
+  "databaseURL": "https://yigitqwc-games-default-rtdb.europe-west1.firebasedatabase.app",
+  "projectId": "yigitqwc-games",
+  "storageBucket": "yigitqwc-games.firebasestorage.app",
+  "messagingSenderId": "691424441412",
+  "appId": "1:691424441412:web:14c4f20c161b58bd97b811"
+});
+    const FIREBASE_URL = FIREBASE_CONFIG.databaseURL + '/yigvex';
+    const FIREBASE_EMULATOR_NAMESPACE = '';
 
     const THEME_KEY = "ys_theme_prefs_v1";
 
@@ -3024,7 +3033,7 @@
 let authClient = null, authApi = null;
 let authInitPromise = null, authAttemptTicket = 0, sessionGrant = null, sessionExpiryTimer = null, activationUid = '';
 let pendingRecoveryCode = '', recoveryMode = false;
-let trustedRoles = Object.create(null), privateBookmarks = Object.create(null);
+let trustedRoles = Object.create(null), ownerPresence = Object.create(null), privateBookmarks = Object.create(null);
 let sessionEpoch = 0, syncing = false, sessionStarting = false;
 let activationTicket = 0, syncTicket = 0, actionTicket = 0;
 let authBusy = false, actionBusy = false, heartbeatBusy = false;
@@ -3044,14 +3053,14 @@ function hasSession() {
 }
 function assignedRole(uid) {
   const value=Object.prototype.hasOwnProperty.call(trustedRoles,uid)?trustedRoles[uid]:'user';
-  return ['owner','head-admin'].includes(value)?value:'user';
+  return value==='head-admin'?'head-admin':'user';
 }
 function effectiveSessionRole() {
   if(!hasSession())return 'user';
   if(sessionGrant.role==='owner')return 'owner';
   return assignedRole(currentUser.uid)==='head-admin'?'head-admin':'user';
 }
-function roleOf(uid) { return uid===currentUser.uid && hasSession()?effectiveSessionRole():assignedRole(uid); }
+function roleOf(uid) { return uid===currentUser.uid && hasSession()?effectiveSessionRole():(Number(ownerPresence[uid])>Date.now()?'owner':assignedRole(uid)); }
 function isOwner() { return hasSession() && sessionGrant.role==='owner'; }
 function isHeadAdmin() { return hasSession() && sessionGrant.role!=='owner' && assignedRole(currentUser.uid)==='head-admin'; }
 function isStaff() { return isOwner() || isHeadAdmin(); }
@@ -3120,7 +3129,13 @@ function authError(error) {
     'auth/too-many-requests':'Çok fazla deneme yapıldı. Bir süre sonra tekrar deneyin.',
     'auth/network-request-failed':'Bağlantı kurulamadı. Tekrar deneyin.',
     'auth/user-disabled':'Hesabınız devre dışı bırakılmış.',
-    'auth/invalid-api-key':'Site giriş ayarlarının tamamlanması gerekiyor.',
+    'auth/invalid-api-key':'Firebase web bağlantı ayarları geçersiz.',
+    'auth/email-already-in-use':'Bu hesap zaten var. Hesap şifrenle Giriş yap seçeneğini kullan.',
+    'auth/operation-not-allowed':'Firebase Authentication bölümünde Email/Password giriş yöntemi etkinleştirilmeli.',
+    'auth/unauthorized-domain':'GitHub Pages alan adı Firebase Authentication ayarlarına eklenmeli.',
+    'auth/weak-password':'Firebase parola politikası bu şifreyi kabul etmedi.',
+    'auth/user-not-found':'Hesap bulunamadı. Yeni hesap oluştur seçeneğini kullan.',
+    'auth/wrong-password':'Hesap şifresi hatalı.',
     'invalid_credentials':'Hesap bilgileri veya site erişim şifresi hatalı.',
     'rate_limited':'Çok fazla deneme yapıldı. Bir süre sonra tekrar deneyin.'
   };
@@ -3145,31 +3160,85 @@ function showRecoveryCode(code) {
   document.getElementById('recoveryCodeValue').textContent = code;
   openModal('recoveryCodeModal');
 }
-async function authRequest(endpoint, payload, bearer = '') {
-  if (!/^(config|login|register|logout|recover)$/.test(endpoint)) throw new Error('Geçersiz giriş işlemi.');
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 20000);
+// The access proof is checked by Realtime Database rules, never by an
+// embedded owner password or a local role flag. Normal and owner sessions
+// use the same authenticated account, with a fresh Firebase auth_time.
+const encoder = new TextEncoder();
+const bytesHex = bytes => Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+const hexBytes = hex => Uint8Array.from(hex.match(/../g)||[],v=>parseInt(v,16));
+const randomHex = n => bytesHex(crypto.getRandomValues(new Uint8Array(n)));
+async function digestHex(value) { return bytesHex(new Uint8Array(await crypto.subtle.digest('SHA-256',encoder.encode(value)))); }
+async function accountAlias(email) {
+  return 'yg'+(await digestHex('yigvex:account:v1:'+email.trim().toLowerCase())).slice(0,48)+'@yigvex.example.com';
+}
+// The private Yigvex password is transformed into a namespaced Firebase
+// credential. This preserves the existing 4-character UI minimum; longer
+// passphrases are strongly recommended. The original password is not stored.
+async function firebaseCredential(alias,password) {
+  const base=await crypto.subtle.importKey('raw',encoder.encode(password),'PBKDF2',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:encoder.encode('yigvex:password:v1:'+alias),iterations:250000},base,256);
+  return 'YG1!'+bytesHex(new Uint8Array(bits));
+}
+async function issueGate(user, accessCode, retry=true) {
+  const info=await user.getIdTokenResult(true),authTime=Number(info.claims.auth_time),uid=safeKey(user.uid);
+  if(!Number.isInteger(authTime)||authTime<=0)throw new Error('Firebase hesap oturumu doğrulanamadı.');
+  const proof=await digestHex('yigvex:site-access:v1:'+accessCode);
   try {
-    const response = await fetch(`/api/auth/${endpoint}`, {
-      method: payload === undefined ? 'GET' : 'POST',
-      headers: { ...(payload === undefined ? {} : {'Content-Type':'application/json'}), ...(bearer ? {Authorization:`Bearer ${bearer}`} : {}) },
-      ...(payload === undefined ? {} : {body:JSON.stringify(payload)}),
-      credentials:'same-origin', cache:'no-store', redirect:'error', referrerPolicy:'same-origin', signal:controller.signal
-    });
-    let data;
-    try { data = await response.json(); } catch (_) {
-      throw new Error('Giriş servisine ulaşılamadı. Siteyi yayınlandığı web adresinden açın.');
+    await fb(`gateAttempts/${uid}.json`,{method:'PUT',body:JSON.stringify({proof,authTime,at:{'.sv':'timestamp'}})});
+  } catch(error) {
+    if(retry && error.code==='permission-denied') {
+      await new Promise(resolve=>setTimeout(resolve,3100));
+      return issueGate(user,accessCode,false);
     }
-    if (!response.ok || data?.error) {
-      const error = new Error(typeof data?.error?.message === 'string' ? data.error.message : typeof data?.message === 'string' ? data.message : (response.status === 429 ? 'Çok fazla deneme yapıldı. Bir süre sonra tekrar deneyin.' : 'Giriş işlemi tamamlanamadı.'));
-      error.code = typeof data?.error === 'string' ? data.error : data?.error?.code || data?.code || 'auth-service-error';
-      throw error;
-    }
-    return data;
-  } catch (error) {
-    if (error.name === 'AbortError') throw new Error('Giriş servisi zaman aşımına uğradı. Tekrar deneyin.');
+    if(error.code==='permission-denied')throw new Error('Erişim doğrulanamadı. Birkaç saniye sonra tekrar dene; Firebase kuralları ve owner ayarı kurulmuş olmalı.');
     throw error;
-  } finally { clearTimeout(timeout); }
+  }
+  const attemptAt=await fb(`gateAttempts/${uid}/at.json`);
+  if(!Number.isFinite(attemptAt))throw new Error('Firebase erişim doğrulaması tamamlanamadı.');
+  const role=accessCode==='33'?'user':'owner';
+  const grant={sessionId:newId('session'),role,authTime,attemptAt,issuedAt:{'.sv':'timestamp'},expiresAt:attemptAt+12*3600000};
+  try {
+    await fb(`authSessions/${uid}.json`,{method:'PUT',body:JSON.stringify(grant)});
+  } catch(error) {
+    if(error.code==='permission-denied')throw new Error('Site erişim şifresi hatalı veya Firebase erişim ayarı eksik.');
+    throw error;
+  }
+  // Presence is decorative only. Security rules independently check the grant.
+  await fb(`ownerPresence/${uid}.json`,role==='owner'?{method:'PUT',body:JSON.stringify(grant.expiresAt)}:{method:'DELETE'});
+  return grant;
+}
+
+// Local recovery without email delivery: a 128-bit random locator and a
+// separate 256-bit key. Firebase stores only AES-GCM-encrypted credential
+// material, not the user's original password or the recovery key.
+async function makeRecoveryVault(user,alias,credential) {
+  const locator=randomHex(16),secret=randomHex(32),iv=crypto.getRandomValues(new Uint8Array(12));
+  const key=await crypto.subtle.importKey('raw',hexBytes(secret),'AES-GCM',false,['encrypt']);
+  const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:encoder.encode(alias)},key,encoder.encode(credential));
+  const record={uid:safeKey(user.uid),iv:bytesHex(iv),ciphertext:bytesHex(new Uint8Array(cipher))};
+  await fb(`recoveryVault/${locator}.json`,{method:'PUT',body:JSON.stringify(record)});
+  return {locator,code:'YGVX-'+locator+'-'+secret};
+}
+async function saveRecoveryIndex(user,vault) {
+  const uid=safeKey(user.uid),old=await fb(`recoveryIndex/${uid}.json`);
+  await fb(`recoveryIndex/${uid}.json`,{method:'PUT',body:JSON.stringify(vault.locator)});
+  if(typeof old==='string'&&/^[0-9a-f]{32}$/.test(old)&&old!==vault.locator)await fb(`recoveryVault/${old}.json`,{method:'DELETE'}).catch(()=>{});
+}
+async function decryptRecovery(alias,code) {
+  const match=code.match(/^YGVX-([0-9a-f]{32})-([0-9a-f]{64})$/i);
+  if(!match)throw new Error('Kurtarma kodu geçersiz.');
+  const locator=match[1].toLowerCase(),secret=match[2].toLowerCase();
+  const response=await fetch(`${FIREBASE_URL}/recoveryVault/${locator}.json`,{cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000)});
+  if(!response.ok)throw new Error('Kurtarma kaydına erişilemedi.');
+  const record=await response.json();
+  if(!record||!/^[0-9a-f]{24}$/.test(record.iv||'')||!/^[0-9a-f]{64,512}$/.test(record.ciphertext||''))throw new Error('Kurtarma kodu bulunamadı veya geçersiz.');
+  try {
+    const key=await crypto.subtle.importKey('raw',hexBytes(secret),'AES-GCM',false,['decrypt']);
+    const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:hexBytes(record.iv),additionalData:encoder.encode(alias)},key,hexBytes(record.ciphertext));
+    const credential=new TextDecoder().decode(raw);
+    if(!/^YG1![0-9a-f]{64}$/.test(credential))throw new Error();
+    return {credential,uid:safeKey(record.uid),locator};
+  } catch(_) { throw new Error('Hesap adresi veya kurtarma kodu hatalı.'); }
 }
 
 // Hesap, özel mesajlar ve yönetim görünümü oturum değişiminde birlikte temizlenir.
@@ -3182,7 +3251,7 @@ function resetSession({preserveGateFields=false}={}) {
   lastSyncSignature=''; activityPending=0; sessionGrant=null; pendingRecoveryCode='';
   document.querySelectorAll('.modal-backdrop').forEach(m => closeModal(m.id));
   currentUser={uid:'',name:'',email:'',handle:'',role:'user',authenticated:false};
-  systemConfig={...DEFAULT_CONFIG}; trustedRoles=Object.create(null); privateBookmarks=Object.create(null);
+  systemConfig={...DEFAULT_CONFIG}; trustedRoles=Object.create(null); ownerPresence=Object.create(null); privateBookmarks=Object.create(null);
   posts=[]; userMeta={}; dmsStore={}; notifications=[]; reports=[]; auditLogs=[]; bannedDevices={};
   followList=[]; drafts=[]; personalFilters={blockedUids:[],mutedWords:[]};
   activeDmUid=''; dmReplyObj=null; dmEditMsgId=null; quoteTarget=null; replyPostId=null; reportPostId=null;
@@ -3212,15 +3281,18 @@ function resetSession({preserveGateFields=false}={}) {
 }
 function setAppInert(inert) { document.querySelectorAll('.shell,.mobile-top-bar,.global-ann-bar').forEach(el=>el.inert=inert); }
 async function logout() {
-  if (authBusy) return;
-  const user=authClient?.currentUser, tokenPromise=user?.getIdToken().catch(()=>null);
-  authBusy=true; resetSession(); setGateBusy(true);
+  if(authBusy)return;
+  const user=authClient?.currentUser;
+  authBusy=true;resetSession();setGateBusy(true);
   try {
-    const token=await tokenPromise;
-    if(token) await authRequest('logout',{},token);
-  } catch(_) { gateMessage('Bu tarayıcıdaki oturum kapandı. Sunucuya bağlantı kurulamadı; yeniden giriş yapın.'); }
+    if(user) {
+      const uid=safeKey(user.uid);
+      await fb(`ownerPresence/${uid}.json`,{method:'DELETE'}).catch(()=>{});
+      await fb(`authSessions/${uid}.json`,{method:'DELETE'});
+    }
+  } catch(_) { gateMessage('Bu tarayıcıdaki oturum kapandı. Firebase bağlantısı kurulamadığı için uzak oturum süresi dolana kadar geçerli olabilir.'); }
   finally {
-    if(authClient) await authApi.signOut(authClient).catch(()=>{});
+    if(authClient)await authApi.signOut(authClient).catch(()=>{});
     authBusy=false;setGateBusy(false);
   }
 }
@@ -3231,9 +3303,9 @@ async function activateSession(user) {
   sessionStarting=true;activationUid=user.uid;const ticket=++activationTicket,epoch=sessionEpoch;
   try {
     const tokenInfo=await user.getIdTokenResult(true),claims=tokenInfo.claims||{};
-    if(typeof claims.site_session!=='string' || !/^[A-Za-z0-9_-]{16,128}$/.test(claims.site_session) || !['user','owner'].includes(claims.site_role)) throw new Error('Oturum doğrulanamadı. Hesap şifreniz ve site erişim kodunuzla yeniden giriş yapın.');
+    if(!Number.isInteger(Number(claims.auth_time)))throw new Error('Firebase oturumu doğrulanamadı. Yeniden giriş yapın.');
     const grant=await fb(`authSessions/${safeKey(user.uid)}.json`);
-    if(!grant || grant.sessionId!==claims.site_session || grant.role!==claims.site_role || !Number.isFinite(grant.expiresAt) || grant.expiresAt<=Date.now()) throw new Error('Oturum süresi doldu veya başka bir giriş yapıldı. Yeniden giriş yapın.');
+    if(!grant || typeof grant.sessionId!=='string' || !['user','owner'].includes(grant.role) || grant.authTime!==Number(claims.auth_time) || !Number.isFinite(grant.expiresAt) || grant.expiresAt<=Date.now()) throw new Error('Oturum süresi doldu veya başka bir giriş yapıldı. Yeniden giriş yapın.');
     let profile=await fb(`userMeta/${user.uid}.json`);
     if(!profile) {
       const name=(user.displayName||'Üye').slice(0,24);
@@ -3261,8 +3333,7 @@ async function activateSession(user) {
   } finally {if(ticket===activationTicket){sessionStarting=false;activationUid='';}}
 }
 async function handleLogin(mode='login') {
-  if(authBusy)return;
-  if(!['login','register','recover'].includes(mode))return;
+  if(authBusy || !['login','register','recover'].includes(mode))return;
   const name=document.getElementById('gateName').value.trim(),email=document.getElementById('gateEmail').value.trim();
   const password=document.getElementById('gateAccPass').value,accessCode=document.getElementById('gateAccessPass').value;
   const recoveryCode=document.getElementById('gateRecoveryCode').value.trim();
@@ -3271,24 +3342,61 @@ async function handleLogin(mode='login') {
   if(password.length<4||password.length>128)return gateMessage('Hesap şifreniz 4–128 karakter olmalı.');
   if(!accessCode || accessCode.length>128)return gateMessage('Site erişim şifresini girin.');
   if(mode==='recover'&&!recoveryCode)return gateMessage('Kayıt olurken verilen kurtarma kodunu girin.');
-  authBusy=true;
-  // Açık giriş denemesi, aynı UID'ye ait olsa da önceki otomatik oturum
-  // aktivasyonunun devamı değildir. Eski yanıtlar bu yeni denemeyi kapatamaz.
-  resetSession({preserveGateFields:true});
+  authBusy=true;resetSession({preserveGateFields:true});
   const attempt=++authAttemptTicket;setGateBusy(true);gateMessage(mode==='register'?'Hesabın oluşturuluyor…':'Giriş doğrulanıyor…');
+  let created=false,warning='';
   try {
     await ensureAuthentication();
     if(attempt!==authAttemptTicket)return;
-    const result=await authRequest(mode,mode==='recover'?{email,recoveryCode,newPassword:password,accessCode}:{name,email,password,accessCode});
+    // Never reuse an already signed-in owner token for a new login.
+    if(authClient.currentUser)await authApi.signOut(authClient);
+    const alias=await accountAlias(email),credential=await firebaseCredential(alias,password);
+    let result, recovery=null;
+    if(mode==='register') {
+      result=await authApi.createUserWithEmailAndPassword(authClient,alias,credential);
+      created=true;
+      await authApi.updateProfile(result.user,{displayName:name});
+    } else if(mode==='recover') {
+      recovery=await decryptRecovery(alias,recoveryCode);
+      if(credential===recovery.credential)throw new Error('Yeni hesap şifren eskisinden farklı olmalı.');
+      result=await authApi.signInWithEmailAndPassword(authClient,alias,recovery.credential);
+      if(result.user.uid!==recovery.uid)throw new Error('Kurtarma kaydı bu hesaba ait değil.');
+    } else {
+      result=await authApi.signInWithEmailAndPassword(authClient,alias,credential);
+    }
     if(attempt!==authAttemptTicket)return;
-    if(typeof result?.token!=='string')throw new Error('Giriş servisi geçerli bir oturum döndürmedi.');
-    pendingRecoveryCode=typeof result.recoveryCode==='string'?result.recoveryCode:'';
-    const credential=await authApi.signInWithCustomToken(authClient,result.token);
+    const user=result.user;
+    let grant=await issueGate(user,accessCode);
+    if(mode==='recover') {
+      // Create new encrypted recovery material before changing the password.
+      // A failed preparation leaves the old credential and code usable.
+      const vault=await makeRecoveryVault(user,alias,credential);
+      await authApi.updatePassword(user,credential);
+      pendingRecoveryCode=vault.code;
+      try {await saveRecoveryIndex(user,vault);}catch(_){warning='Yeni kurtarma kodunu mutlaka sakla; eski kod artık çalışmayabilir.';}
+      const nextAuthTime=Number((await user.getIdTokenResult(true)).claims.auth_time);
+      if(nextAuthTime!==grant.authTime)grant=await issueGate(user,accessCode,true);
+      if(recovery.locator!==vault.locator)await fb(`recoveryVault/${recovery.locator}.json`,{method:'DELETE'}).catch(()=>{});
+    } else {
+      // Also enroll a recovery code when a previous registration was interrupted.
+      const existing=await fb(`recoveryIndex/${safeKey(user.uid)}.json`);
+      if(!existing) {
+        try {const vault=await makeRecoveryVault(user,alias,credential);await saveRecoveryIndex(user,vault);pendingRecoveryCode=vault.code;}
+        catch(_){warning='Kurtarma kodu oluşturulamadı. Bir sonraki girişte yeniden denenir.';}
+      }
+    }
     if(attempt!==authAttemptTicket)return;
     document.getElementById('gateAccPass').value='';document.getElementById('gateAccessPass').value='';document.getElementById('gateRecoveryCode').value='';
-    await activateSession(credential.user);
-  } catch(error) {if(attempt===authAttemptTicket){pendingRecoveryCode='';gateMessage(authError(error));}}
-  finally {authBusy=false;setGateBusy(false);}
+    await activateSession(user);
+    if(warning&&hasSession())showToast(warning);
+  } catch(error) {
+    if(attempt===authAttemptTicket) {
+      pendingRecoveryCode='';
+      // No client-side fallback may open the application without a valid grant.
+      if(authClient?.currentUser)await authApi.signOut(authClient).catch(()=>{});
+      gateMessage(authError(error)+(created?' Hesabın oluşturulduysa Giriş yap ile tekrar deneyebilirsin.':''));
+    }
+  } finally {authBusy=false;setGateBusy(false);}
 }
 async function handleGateAction(action) {
   if(action==='login'||action==='register')return handleLogin(action);
@@ -3305,24 +3413,13 @@ async function ensureAuthentication() {
   if(authClient&&authApi)return;
   if(authInitPromise)return authInitPromise;
   authInitPromise=(async()=>{
-    if(location.protocol==='file:')throw new Error('Hesabına giriş yapmak için siteyi web adresinden aç. Bu HTML dosyası tek başına giriş sunucusu içermez.');
-    const setup=await authRequest('config'),config=setup?.firebase;
-    if(!config?.apiKey || !config?.databaseURL || !config?.projectId)throw new Error('Giriş servisi henüz kurulmadı. Site yöneticisi kurulum ayarlarını tamamlamalı.');
-    const dbUrl=new URL(config.databaseURL);
-    const localHost=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
-    if(dbUrl.protocol!=='https:'&&!(localHost&&dbUrl.protocol==='http:'&&['localhost','127.0.0.1','[::1]'].includes(dbUrl.hostname)))throw new Error('Veritabanı bağlantısı güvenli değil.');
-    FIREBASE_EMULATOR_NAMESPACE=localHost&&config.projectId.startsWith('demo-')&&typeof setup.emulators?.databaseNamespace==='string'?setup.emulators.databaseNamespace:'';
-    FIREBASE_CONFIG=Object.freeze({...config});FIREBASE_URL=config.databaseURL.replace(/\/$/,'')+'/yigvex';
+    if(location.protocol==='file:'||!window.isSecureContext)throw new Error('Güvenli giriş için siteyi GitHub Pages üzerindeki HTTPS adresinden aç.');
     const [appApi,api]=await Promise.all([
-      import('https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js'),
-      import('https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js')
+      import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'),
+      import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js')
     ]);
-    const client=api.getAuth(appApi.initializeApp(FIREBASE_CONFIG));client.languageCode='tr';
-    if(setup.emulators?.auth) {
-      const emulator=new URL(setup.emulators.auth);
-      if(!localHost||!['localhost','127.0.0.1','[::1]'].includes(emulator.hostname))throw new Error('Test giriş sunucusu yalnızca yerel geliştirmede kullanılabilir.');
-      api.connectAuthEmulator(client,emulator.origin,{disableWarnings:true});
-    }
+    const app=appApi.getApps().find(a=>a.name==='yigvex-static-v1')||appApi.initializeApp(FIREBASE_CONFIG,'yigvex-static-v1');
+    const client=api.getAuth(app);client.languageCode='tr';
     await api.setPersistence(client,api.browserSessionPersistence);authApi=api;authClient=client;
     api.onAuthStateChanged(client,user=>{
       if(authBusy)return;
@@ -3376,9 +3473,9 @@ async function syncAllFromFirebase(throwOnError = false) {
   syncing = true; const ticket=++syncTicket;
   const epoch = sessionEpoch, uid = currentUser.uid;
   try {
-    const roles = await fb('roles.json');
+    const [roles,owners] = await Promise.all([fb('roles.json'),fb('ownerPresence.json')]);
     if (epoch !== sessionEpoch) return;
-    trustedRoles = Object.assign(Object.create(null), roles || {}); applyRoles();
+    trustedRoles = Object.assign(Object.create(null), roles || {}); ownerPresence = Object.assign(Object.create(null),owners || {}); applyRoles();
     const [cfg,pObj,mObj,nObj,bObj] = await Promise.all([
       fb('config.json'),fb('posts.json'),fb('userMeta.json'),fb(`notifications/${uid}.json`),fb(`bookmarks/${uid}.json`)
     ]);
@@ -3397,7 +3494,7 @@ async function syncAllFromFirebase(throwOnError = false) {
     if (activeView === 'dm' && activeDmUid) await loadConversation();
     if (epoch !== sessionEpoch) return;
     applyRoles();
-    const signature = JSON.stringify([systemConfig,posts,userMeta,notifications,reports,auditLogs,trustedRoles]);
+    const signature = JSON.stringify([systemConfig,posts,userMeta,notifications,reports,auditLogs,trustedRoles,ownerPresence]);
     if (signature !== lastSyncSignature) { lastSyncSignature = signature; updateUI(); renderAll(); }
     const status = document.getElementById('connectionStatus'); status.hidden = true;
   } catch(error) {
