@@ -1351,7 +1351,13 @@
     }
     @media (prefers-reduced-motion:reduce) { .profile-banner { animation:none !important; } }
 
-  </style>
+  
+    /* Yigvex v4 social controls */
+    .id-copy{border:0;background:transparent;padding:5px;color:var(--muted);vertical-align:middle;display:inline-flex;align-items:center;justify-content:center;border-radius:6px}.id-copy:hover{background:var(--hover);color:var(--text)}
+    .online-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--repost);margin:0 6px;vertical-align:middle}
+    .dm-sidebar{min-width:0;border-right:1px solid var(--border);display:flex;flex-direction:column;max-height:620px}.dm-sidebar .split-list{border:0;max-height:none;flex:1}.dm-search{padding:10px;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--border)}.dm-search .search-bar{padding:8px 10px}.dm-search input{min-width:0}.dm-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--border);min-height:60px}.dm-head .dm-head-text{flex:1;min-width:0}.dm-head .dm-head-text strong,.dm-contact-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dm-contact-id{display:block;font-size:0.68rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dm-contact-content{min-width:0;flex:1;text-align:left}.dm-avatar{width:36px;height:36px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}.dm-avatar img{width:100%;height:100%;object-fit:cover}.dm-typing{font-size:.72rem;color:var(--muted);padding:0 14px;min-height:18px}.dm-quote{display:block;text-align:left;width:100%;border:0;cursor:pointer;color:inherit}.dm-highlight{outline:2px solid var(--reply);outline-offset:3px}.bubble .dm-meta-row{flex-wrap:wrap}.group-member{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--border);flex-wrap:wrap}.group-member>span{flex:1}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}#groupFormFields{display:flex;flex-direction:column;gap:9px}#groupManageButtons{display:flex;gap:8px;flex-wrap:wrap}.official-notice{display:flex;align-items:flex-start;gap:12px;padding:15px 16px;border-bottom:1px solid var(--border);background:var(--surface-alt)}.official-notice.unread{background:rgba(29,155,240,.08)}.notice-symbol{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--border);background:var(--surface);flex-shrink:0}.notice-content{flex:1;min-width:0;overflow-wrap:anywhere}.notice-content p{font-size:.9rem;line-height:1.5;white-space:pre-wrap}.notice-meta{font-size:.72rem;color:var(--muted);margin-top:6px}.verified-system{display:inline-flex;align-items:center;gap:3px;font-size:.69rem;color:var(--muted);font-weight:700}.bot-chip-row{display:flex;flex-wrap:wrap;gap:5px;padding:9px 12px}.bot-chip-row button{font-size:.72rem}.bot-card{border:1px solid var(--border);border-radius:12px;margin:8px 0;padding:12px;color:var(--text)}.ui-icon{vertical-align:middle;flex-shrink:0}.dm-contact-name .ui-icon{width:15px;height:15px}
+    @media(max-width:720px){.dm-sidebar{max-height:178px;border-right:0;border-bottom:1px solid var(--border)}.dm-search{flex-direction:row;align-items:center}.dm-search .search-bar{flex:1;min-width:0}.dm-sidebar .split-list{max-height:100px;min-height:64px}.dm-sidebar .split-btn{max-width:180px}.dm-contact-id{max-width:115px}.split-pane{height:calc(100dvh - 330px);min-height:320px}.dm-head{min-height:48px;padding:8px 12px}}
+    </style>
 
 </head>
 
@@ -1383,7 +1389,7 @@
 
   <div id="globalAnnBar" class="global-ann-bar">
 
-    <span>📢</span><span id="globalAnnText"></span>
+    <span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 7-1 10-5v16l-10-5-7-1zM7 15l2 6h4l-2-6M22 9v6"/></svg></span><span id="globalAnnText"></span>
 
   </div>
 
@@ -1403,15 +1409,15 @@
 
     <div style="display:flex; gap:5px; align-items:center;">
 
-      <button type="button" class="icon-circle-btn" data-action="nav" data-view="leaderboard" title="Sıralama">🏆</button>
+      <button type="button" class="icon-circle-btn" data-action="nav" data-view="leaderboard" title="Sıralama"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3v3a4 4 0 0 0 4 4m10-7h4v3a4 4 0 0 1-4 4M12 14v7m-4 0h8"/></svg></button>
 
-      <button type="button" id="mobileAdminBtn" class="icon-circle-btn" data-action="nav" data-view="admin" style="display:none;" title="Yönetim">♛</button>
+      <button type="button" id="mobileAdminBtn" class="icon-circle-btn" data-action="nav" data-view="admin" style="display:none;" title="Yönetim"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 5 5 5 4-7 4 7 5-5-2 13H5zM6 21h12"/></svg></button>
 
-      <button type="button" class="icon-circle-btn" data-action="nav" data-view="bookmarks" title="Kaydedilenler">🔖</button>
+      <button type="button" class="icon-circle-btn" data-action="nav" data-view="bookmarks" title="Kaydedilenler"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
 
-      <button type="button" class="icon-circle-btn" data-action="nav" data-view="settings" title="Ayarlar">⚙</button>
+      <button type="button" class="icon-circle-btn" data-action="nav" data-view="settings" title="Ayarlar"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 3-.6 3-2.6 1.5L3 7l-1 3 2.2 2L4 15l-1 2 2 2 3-.5 2.5 1.5.5 2h3l.5-2 2.5-1.5 3 .5 2-2-1-2-.2-3L23 10l-1-3-2.8.5L16.6 6 16 3z"/><circle cx="12" cy="12" r="3"/></svg></button>
 
-      <button type="button" class="icon-circle-btn" data-action="open-theme" title="Temalar">🎨</button>
+      <button type="button" class="icon-circle-btn" data-action="open-theme" title="Temalar"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 1.2-3.6 1 1 0 0 1 .6-1.8H18a3 3 0 0 0 3-3C21 7 17 3 12 3z"/><circle cx="7" cy="10" r=".8"/><circle cx="10" cy="6.5" r=".8"/><circle cx="15" cy="7" r=".8"/><circle cx="18" cy="11" r=".8"/></svg></button>
 
     </div>
 
@@ -1506,7 +1512,7 @@
 
           </button>
 
-          <button type="button" class="icon-circle-btn" data-action="open-theme" title="Temalar">🎨</button>
+          <button type="button" class="icon-circle-btn" data-action="open-theme" title="Temalar"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 1.2-3.6 1 1 0 0 1 .6-1.8H18a3 3 0 0 0 3-3C21 7 17 3 12 3z"/><circle cx="7" cy="10" r=".8"/><circle cx="10" cy="6.5" r=".8"/><circle cx="15" cy="7" r=".8"/><circle cx="18" cy="11" r=".8"/></svg></button>
 
         </div>
 
@@ -1552,7 +1558,7 @@
 
           <button type="button" id="navAdminBtn" class="nav-item mobile-hide" data-nav="admin" aria-label="Yönetim" data-action="nav" data-view="admin" style="display:none;">
 
-            <span class="nav-icon">♛</span><span class="nav-label" id="navAdminLbl">Owner Paneli</span>
+            <span class="nav-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 5 5 5 4-7 4 7 5-5-2 13H5zM6 21h12"/></svg></span><span class="nav-label" id="navAdminLbl">Owner Paneli</span>
 
           </button>
 
@@ -1606,9 +1612,9 @@
 
     <main class="main-col">
 
-      <div id="lockdownBanner" class="status-banner lockdown">🔒 Salt Okunur Mod (Lockdown) aktif. Yalnızca Owner paylaşım yapabilir.</div>
+      <div id="lockdownBanner" class="status-banner lockdown"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></svg> Salt Okunur Mod (Lockdown) aktif. Yalnızca Owner paylaşım yapabilir.</div>
 
-      <div id="muteBanner" class="status-banner muted">🔇 <span id="muteText">Susturuldunuz.</span></div>
+      <div id="muteBanner" class="status-banner muted"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3zm13 0 5 6m0-6-5 6"/></svg> <span id="muteText">Susturuldunuz.</span></div>
 
 
 
@@ -1652,7 +1658,7 @@
 
             <div id="quotePreviewBox" class="sub-panel">
 
-              <div class="sub-panel-head"><span>🔁 Alıntılanan Gönderi</span><button type="button" class="btn-outline" data-action="clear-quote">✕</button></div>
+              <div class="sub-panel-head"><span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 8 3-3 3 3M7 5v11a3 3 0 0 0 3 3h3m7-3-3 3-3-3m3 3V8a3 3 0 0 0-3-3h-3"/></svg> Alıntılanan Gönderi</span><button type="button" class="btn-outline" data-action="clear-quote">✕</button></div>
 
               <div id="quotePreviewText" style="font-size:0.8rem; color:var(--muted);"></div>
 
@@ -1674,7 +1680,7 @@
 
             <div id="staffComposerBar" style="display:none; flex-wrap:wrap; gap:6px; align-items:center; padding:7px 10px; border-radius:10px; background:var(--surface); border:1px solid var(--border); font-size:0.74rem;">
 
-              <span id="staffStyleLabel" class="mono" style="font-weight:700;">♛ Owner Stili:</span>
+              <span id="staffStyleLabel" class="mono" style="font-weight:700;"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 5 5 5 4-7 4 7 5-5-2 13H5zM6 21h12"/></svg> Owner Stili:</span>
 
               <select id="postColorSel" class="field-input" style="width:auto; padding:4px 7px; font-size:0.76rem;">
 
@@ -1746,7 +1752,7 @@
 
             <div id="schedulePanel" class="sub-panel">
 
-              <div class="sub-panel-head"><span>🕒 Gönderiyi Zamanla</span><button type="button" class="btn-outline" data-action="clear-schedule">✕</button></div>
+              <div class="sub-panel-head"><span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Gönderiyi Zamanla</span><button type="button" class="btn-outline" data-action="clear-schedule">✕</button></div>
 
               <input id="scheduleInput" type="datetime-local" class="field-input" />
 
@@ -1758,7 +1764,7 @@
 
             <div id="pollPanel" class="sub-panel">
 
-              <div class="sub-panel-head"><span>📊 Anket (2-4 Seçenek)</span><button type="button" class="btn-outline" data-action="toggle-panel" data-panel="pollPanel">✕</button></div>
+              <div class="sub-panel-head"><span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 17v-5m5 5V7m5 10V9"/></svg> Anket (2-4 Seçenek)</span><button type="button" class="btn-outline" data-action="toggle-panel" data-panel="pollPanel">✕</button></div>
 
               <input id="poll1" class="field-input" placeholder="1. Seçenek" maxlength="60" />
 
@@ -1790,7 +1796,7 @@
 
             <div id="attachPanel" class="sub-panel">
 
-              <div class="sub-panel-head"><span>📎 Bağlantı / Kaynak</span><button type="button" class="btn-outline" data-action="toggle-panel" data-panel="attachPanel">✕</button></div>
+              <div class="sub-panel-head"><span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 14 7-7a3 3 0 0 1 4 4l-9 9a5 5 0 0 1-7-7l10-10"/></svg> Bağlantı / Kaynak</span><button type="button" class="btn-outline" data-action="toggle-panel" data-panel="attachPanel">✕</button></div>
 
               <input id="attachTitle" class="field-input" placeholder="Başlık" maxlength="80" />
 
@@ -1804,7 +1810,7 @@
 
             <div id="imgUrlPanel" class="sub-panel">
 
-              <div class="sub-panel-head"><span>🔗 Görsel Bağlantısı (Maks 4)</span><button type="button" class="btn-outline" data-action="toggle-panel" data-panel="imgUrlPanel">✕</button></div>
+              <div class="sub-panel-head"><span><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 13 4-4m-7 7-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m4 1 2-2a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0" transform="translate(2 0) scale(.85 1)"/></svg> Görsel Bağlantısı (Maks 4)</span><button type="button" class="btn-outline" data-action="toggle-panel" data-panel="imgUrlPanel">✕</button></div>
 
               <div style="display:flex; gap:6px;">
 
@@ -1826,25 +1832,25 @@
 
               <div class="tool-icons">
 
-                <label class="tool-btn" title="Fotoğraf Yükle (Maks 4)">🖼<input type="file" id="postImgFile" accept="image/*" multiple style="display:none;" /></label>
+                <label class="tool-btn" title="Fotoğraf Yükle (Maks 4)"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.5"/><path d="m3 18 6-6 4 4 3-3 5 5"/></svg><input type="file" id="postImgFile" accept="image/*" multiple style="display:none;" /></label>
 
-                <button type="button" class="tool-btn" data-action="toggle-panel" data-panel="imgUrlPanel" title="Görsel URL">🔗</button>
+                <button type="button" class="tool-btn" data-action="toggle-panel" data-panel="imgUrlPanel" title="Görsel URL"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 13 4-4m-7 7-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m4 1 2-2a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0" transform="translate(2 0) scale(.85 1)"/></svg></button>
 
-                <button type="button" class="tool-btn" data-action="add-thread-step" title="Zincir (Flood) Ekle">➕</button>
+                <button type="button" class="tool-btn" data-action="add-thread-step" title="Zincir (Flood) Ekle"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>
 
                 
 
-                <button type="button" class="tool-btn" data-action="toggle-panel" data-panel="pollPanel" title="Anket">📊</button>
+                <button type="button" class="tool-btn" data-action="toggle-panel" data-panel="pollPanel" title="Anket"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 17v-5m5 5V7m5 10V9"/></svg></button>
 
                 <button type="button" class="tool-btn" data-action="toggle-panel" data-panel="codePanel" title="Kod">&lt;/&gt;</button>
 
-                <button type="button" class="tool-btn" data-action="toggle-panel" data-panel="attachPanel" title="Bağlantı">📎</button>
+                <button type="button" class="tool-btn" data-action="toggle-panel" data-panel="attachPanel" title="Bağlantı"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 14 7-7a3 3 0 0 1 4 4l-9 9a5 5 0 0 1-7-7l10-10"/></svg></button>
 
-                <button type="button" class="tool-btn" data-action="toggle-emoji" title="Emoji">😊</button>
+                <button type="button" class="tool-btn" data-action="toggle-emoji" title="Emoji"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14a4 4 0 0 0 8 0M8 9h.1M16 9h.1"/></svg></button>
 
-                <button type="button" class="tool-btn" data-action="save-draft" title="Taslak Kaydet">💾</button>
+                <button type="button" class="tool-btn" data-action="save-draft" title="Taslak Kaydet"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l3 3v15H4zM8 3v6h8V3M8 21v-7h8v7"/></svg></button>
 
-                <button type="button" class="tool-btn" data-action="open-drafts" title="Taslaklar">📂 <span id="draftCountBadge">0</span></button>
+                <button type="button" class="tool-btn" data-action="open-drafts" title="Taslaklar"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h7l2 3h9v12H3z"/></svg> <span id="draftCountBadge">0</span></button>
 
               </div>
 
@@ -1903,7 +1909,7 @@
 
         <div class="sticky-header">
 
-          <div class="view-header"><h2 style="font-size:1.1rem; font-weight:800;">🏆 Liderlik Tablosu</h2></div>
+          <div class="view-header"><h2 style="font-size:1.1rem; font-weight:800;"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3v3a4 4 0 0 0 4 4m10-7h4v3a4 4 0 0 1-4 4M12 14v7m-4 0h8"/></svg> Liderlik Tablosu</h2></div>
 
           <div class="tabs-grid">
 
@@ -1927,7 +1933,7 @@
 
         <div class="sticky-header view-header">
 
-          <h2 style="font-size:1.1rem; font-weight:800;">🔔 Bildirimler</h2>
+          <h2 style="font-size:1.1rem; font-weight:800;"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 8-3 8-3 10h18c0-2-3-2-3-10M10 21h4"/></svg> Bildirimler</h2>
 
           <button type="button" class="btn-outline" data-action="mark-notifs-read">Tümünü Okundu İşaretle</button>
 
@@ -1943,15 +1949,15 @@
 
       <section id="view-dm" class="view-anim" style="display:none;">
 
-        <div class="sticky-header view-header"><h2 style="font-size:1.1rem; font-weight:800;">✉️ Özel Mesajlar (DM)</h2></div>
+        <div class="sticky-header view-header"><h2 style="font-size:1.1rem; font-weight:800;"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg> Özel Mesajlar (DM)</h2></div>
 
         <div class="split-shell">
 
-          <div class="split-list" id="dmContactsList"></div>
+          <div class="dm-sidebar"><div class="dm-search"><div class="search-bar"><input id="dmSearch" type="search" placeholder="Yigvex ID veya sohbet ara" aria-label="Sohbet ara" autocomplete="off" /></div><button type="button" class="btn-outline" data-action="create-group">Yeni grup</button></div><div class="split-list" id="dmContactsList"></div></div>
 
           <div class="split-pane">
 
-            <div id="dmActiveHeader" style="padding:10px 14px; border-bottom:1px solid var(--border); font-weight:700; font-size:0.88rem;">Kişi seçin</div>
+            <div id="dmActiveHeader" class="dm-head">Kişi seçin</div><div id="dmTyping" class="dm-typing" aria-live="polite"></div>
 
             <div class="chat-stream" id="dmMessagesList"></div>
 
@@ -1983,7 +1989,7 @@
 
       <section id="view-bookmarks" class="view-anim" style="display:none;">
 
-        <div class="sticky-header view-header"><h2 style="font-size:1.1rem; font-weight:800;">🔖 Kaydedilenler</h2></div>
+        <div class="sticky-header view-header"><h2 style="font-size:1.1rem; font-weight:800;"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg> Kaydedilenler</h2></div>
 
         <div id="bookmarksList"></div>
 
@@ -2107,7 +2113,7 @@
 
             <div id="ownerBadgeCustomizeBox" style="display:none; flex-direction:column; gap:8px; padding:10px; border-radius:10px; border:1px solid var(--border); background:var(--bg);">
 
-              <strong class="mono" style="font-size:0.74rem;">♛ OWNER ROZETİ &amp; RÜTBE KONTROLÜ</strong>
+              <strong class="mono" style="font-size:0.74rem;"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 5 5 5 4-7 4 7 5-5-2 13H5zM6 21h12"/></svg> OWNER ROZETİ &amp; RÜTBE KONTROLÜ</strong>
 
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
 
@@ -2195,7 +2201,7 @@
 
                 <span>Önizleme:</span>
 
-                <span id="ownerBadgePreview" class="tag-owner ob-c-default">♛ OWNER</span>
+                <span id="ownerBadgePreview" class="tag-owner ob-c-default"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 5 5 5 4-7 4 7 5-5-2 13H5zM6 21h12"/></svg> OWNER</span>
 
               </div>
 
@@ -2207,7 +2213,7 @@
 
             <div id="haBadgeCustomizeBox" style="display:none; flex-direction:column; gap:7px; padding:10px; border-radius:10px; border:1px solid var(--border); background:var(--bg);">
 
-              <strong class="mono" style="font-size:0.74rem;">⚡ HEAD-ADMIN ROZET RENGİ</strong>
+              <strong class="mono" style="font-size:0.74rem;"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-8z"/></svg> HEAD-ADMIN ROZET RENGİ</strong>
 
               <select id="editHaBadgeColor" class="field-input">
 
@@ -2227,7 +2233,7 @@
 
                 <span>Önizleme:</span>
 
-                <span id="haBadgePreview" class="tag-mod ha-c-sky">⚡ HEAD-ADMIN</span>
+                <span id="haBadgePreview" class="tag-mod ha-c-sky"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-8z"/></svg> HEAD-ADMIN</span>
 
               </div>
 
@@ -2274,7 +2280,7 @@
 
       <section id="view-settings" class="view-anim" style="display:none;">
 
-        <div class="sticky-header view-header"><h2 style="font-size:1.1rem; font-weight:800;">⚙ Ayarlar &amp; Gizlilik</h2></div>
+        <div class="sticky-header view-header"><h2 style="font-size:1.1rem; font-weight:800;"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 3-.6 3-2.6 1.5L3 7l-1 3 2.2 2L4 15l-1 2 2 2 3-.5 2.5 1.5.5 2h3l.5-2 2.5-1.5 3 .5 2-2-1-2-.2-3L23 10l-1-3-2.8.5L16.6 6 16 3z"/><circle cx="12" cy="12" r="3"/></svg> Ayarlar &amp; Gizlilik</h2></div>
 
         <div class="admin-card">
 
@@ -2282,7 +2288,7 @@
 
             <span>Tema &amp; Görünüm (9 Tema)</span>
 
-            <button type="button" class="btn-primary" data-action="open-theme">🎨 Temaları Aç</button>
+            <button type="button" class="btn-primary" data-action="open-theme"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 1.2-3.6 1 1 0 0 1 .6-1.8H18a3 3 0 0 0 3-3C21 7 17 3 12 3z"/><circle cx="7" cy="10" r=".8"/><circle cx="10" cy="6.5" r=".8"/><circle cx="15" cy="7" r=".8"/><circle cx="18" cy="11" r=".8"/></svg> Temaları Aç</button>
 
           </div>
 
@@ -2298,7 +2304,7 @@
 
         <div class="admin-card">
 
-          <strong style="font-size:0.9rem;">🏆 Rütbe Tablosu &amp; PC Kısayolları</strong>
+          <strong style="font-size:0.9rem;"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3v3a4 4 0 0 0 4 4m10-7h4v3a4 4 0 0 1-4 4M12 14v7m-4 0h8"/></svg> Rütbe Tablosu &amp; PC Kısayolları</strong>
 
           <div class="mono" style="font-size:0.74rem; color:var(--muted); line-height:1.7;">
 
@@ -2312,7 +2318,7 @@
 
         <div class="admin-card">
 
-          <strong style="font-size:0.9rem;">🔇 Kişisel Kelime Gizleme</strong>
+          <strong style="font-size:0.9rem;"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3zm13 0 5 6m0-6-5 6"/></svg> Kişisel Kelime Gizleme</strong>
 
           <div style="display:flex; gap:6px;">
 
@@ -2328,7 +2334,7 @@
 
         <div class="admin-card">
 
-          <strong style="font-size:0.9rem;">🚫 Engellenen Kullanıcılar</strong>
+          <strong style="font-size:0.9rem;"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></svg> Engellenen Kullanıcılar</strong>
 
           <div id="blockedUsersBox" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
 
@@ -2342,7 +2348,7 @@
 
       <section id="view-admin" class="view-anim" style="display:none;">
 
-        <div class="sticky-header view-header"><h2 id="adminTitle" style="font-size:1.1rem; font-weight:800;">♛ Owner Paneli</h2></div>
+        <div class="sticky-header view-header"><h2 id="adminTitle" style="font-size:1.1rem; font-weight:800;"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 5 5 5 4-7 4 7 5-5-2 13H5zM6 21h12"/></svg> Owner Paneli</h2></div>
 
 
 
@@ -2424,7 +2430,7 @@
 
             <div style="display:flex; justify-content:space-between; align-items:center;">
 
-              <div><strong>🔒 Salt Okunur Mod (Lockdown)</strong><div style="font-size:0.78rem; color:var(--muted);">Sadece Owner yazabilir.</div></div>
+              <div><strong><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></svg> Salt Okunur Mod (Lockdown)</strong><div style="font-size:0.78rem; color:var(--muted);">Sadece Owner yazabilir.</div></div>
 
               <button type="button" id="btnLockdown" class="btn-primary" data-action="toggle-lockdown">Aç</button>
 
@@ -2436,7 +2442,7 @@
 
           <div class="admin-card">
 
-            <strong>🛠 Bakım Modu (Owner Hariç Tam Ekran Kilit)</strong>
+            <strong><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 3a6 6 0 0 1-7 8L6 20a2 2 0 0 1-3-3l8-8A6 6 0 0 1 19 2l-4 4 3 3z"/></svg> Bakım Modu (Owner Hariç Tam Ekran Kilit)</strong>
 
             <input id="maintMsgInput" class="field-input" placeholder="Bakım ekranı mesajı..." maxlength="160" />
 
@@ -2454,7 +2460,7 @@
 
           <div class="admin-card">
 
-            <strong>💾 Yönetim verilerini dışa aktar</strong>
+            <strong><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l3 3v15H4zM8 3v6h8V3M8 21v-7h8v7"/></svg> Yönetim verilerini dışa aktar</strong>
 
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
 
@@ -2470,7 +2476,7 @@
 
           <div class="admin-card">
 
-            <strong>🚫 Global Yasaklı Kelimeler</strong>
+            <strong><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></svg> Global Yasaklı Kelimeler</strong>
 
             <div style="display:flex; gap:6px;">
 
@@ -2492,7 +2498,7 @@
 
           <div class="admin-card">
 
-            <strong>📢 Global Duyuru Bandı</strong>
+            <strong><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 7-1 10-5v16l-10-5-7-1zM7 15l2 6h4l-2-6M22 9v6"/></svg> Global Duyuru Bandı</strong>
 
             <input id="annInput" class="field-input" placeholder="Duyuru metni..." maxlength="160" />
 
@@ -2508,7 +2514,7 @@
 
           <div class="admin-card">
 
-            <strong>⏳ Geri Sayım Kartı</strong>
+            <strong><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Geri Sayım Kartı</strong>
 
             <input id="cdTitleInp" class="field-input" placeholder="Başlık" maxlength="100" />
 
@@ -2538,7 +2544,7 @@
 
       <div class="card">
 
-        <div class="card-title">🔥 Canlı Gündem</div>
+        <div class="card-title"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c-4 0-7-3-7-7 0-4 4-7 5-12 3 2 4 5 4 8 2-1 3-3 3-5 3 3 4 6 4 9 0 4-4 7-9 7z"/></svg> Canlı Gündem</div>
 
         <div id="dynamicTrendsList"></div>
 
@@ -2546,7 +2552,7 @@
 
       <div class="card">
 
-        <div class="card-title" id="cdCardTitle">⏳ Etkinlik Geri Sayımı</div>
+        <div class="card-title" id="cdCardTitle"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Etkinlik Geri Sayımı</div>
 
         <div class="countdown-grid">
 
@@ -2569,6 +2575,7 @@
 
 
   <!-- MODALLAR -->
+    <div class="modal-backdrop" id="groupModal"><div class="modal-box"><div class="modal-head"><strong id="groupModalTitle">Yeni grup</strong><button type="button" class="btn-outline" data-action="close-modal" data-modal="groupModal">Kapat</button></div><div id="groupFormFields"><label class="gate-label" for="groupName">Grup adı</label><input id="groupName" class="field-input" maxlength="50" placeholder="Grup adı"/><label class="gate-label" for="groupPhoto">Grup fotoğrafı (isteğe bağlı)</label><input id="groupPhoto" type="file" accept="image/jpeg,image/png,image/webp,image/gif"/><label class="gate-label" for="groupMembers">Üye ID'leri (virgülle veya boşlukla ayır)</label><textarea id="groupMembers" class="field-input" rows="2" placeholder="YVX-..." maxlength="2000"></textarea><button type="button" class="btn-primary" data-action="save-group">Kaydet</button></div><div id="groupMemberList"></div><div id="groupManageButtons"></div></div></div>
 
   <div class="modal-backdrop" id="replyModal">
 
@@ -2592,7 +2599,7 @@
 
     <div class="modal-box">
 
-      <div style="display:flex; justify-content:space-between;"><strong>🚩 Gönderiyi Şikayet Et</strong><button type="button" data-action="close-modal" data-modal="reportModal" style="background:none;border:none;">✕</button></div>
+      <div style="display:flex; justify-content:space-between;"><strong><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22V3m0 1c5-4 9 4 14 0v11c-5 4-9-4-14 0"/></svg> Gönderiyi Şikayet Et</strong><button type="button" data-action="close-modal" data-modal="reportModal" style="background:none;border:none;">✕</button></div>
 
       <select id="reportReason" class="field-input">
 
@@ -2618,7 +2625,7 @@
 
     <div class="modal-box">
 
-      <div style="display:flex; justify-content:space-between;"><strong>📂 Kayıtlı Taslaklar</strong><button type="button" data-action="close-modal" data-modal="draftsModal" style="background:none;border:none;">✕</button></div>
+      <div style="display:flex; justify-content:space-between;"><strong><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h7l2 3h9v12H3z"/></svg> Kayıtlı Taslaklar</strong><button type="button" data-action="close-modal" data-modal="draftsModal" style="background:none;border:none;">✕</button></div>
 
       <div id="draftsList" style="display:flex; flex-direction:column; gap:8px;"></div>
 
@@ -2632,7 +2639,7 @@
 
     <div class="modal-box">
 
-      <div style="display:flex; justify-content:space-between;"><strong>📊 Gönderi Analitiği</strong><button type="button" data-action="close-modal" data-modal="analyticsModal" style="background:none;border:none;">✕</button></div>
+      <div style="display:flex; justify-content:space-between;"><strong><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 17v-5m5 5V7m5 10V9"/></svg> Gönderi Analitiği</strong><button type="button" data-action="close-modal" data-modal="analyticsModal" style="background:none;border:none;">✕</button></div>
 
       <div id="analyticsBody" class="mono" style="font-size:0.82rem; display:grid; grid-template-columns:1fr 1fr; gap:8px;"></div>
 
@@ -2646,7 +2653,7 @@
 
     <div class="modal-box">
 
-      <div style="display:flex; justify-content:space-between;"><strong>🎨 Yigvex Renk Temaları</strong><button type="button" data-action="close-modal" data-modal="themeModal" style="background:none;border:none;">✕</button></div>
+      <div style="display:flex; justify-content:space-between;"><strong><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 1.2-3.6 1 1 0 0 1 .6-1.8H18a3 3 0 0 0 3-3C21 7 17 3 12 3z"/><circle cx="7" cy="10" r=".8"/><circle cx="10" cy="6.5" r=".8"/><circle cx="15" cy="7" r=".8"/><circle cx="18" cy="11" r=".8"/></svg> Yigvex Renk Temaları</strong><button type="button" data-action="close-modal" data-modal="themeModal" style="background:none;border:none;">✕</button></div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px;" id="themeGrid"></div>
 
@@ -3043,9 +3050,73 @@ const VALID_VIEWS = new Set(['home','explore','leaderboard','notifications','dm'
 const OWNER_TABS = new Set(['security','announce','logs']);
 const STAFF_ACTIONS = new Set(['fill-cmd','admin-tab','mute-u','dismiss-report','toggle-lockpost','toggle-pin']);
 const OWNER_ACTIONS = new Set(['toggle-mod','toggle-sb','ban-device','unban-device','del-account','toggle-lockdown','save-maint','download-backup','update-pass','add-ban-word','rm-ban-word','save-ann','save-cd','toggle-boost']);
-const WRITE_ACTIONS = new Set(['publish-post','submit-reply','submit-detail-reply','toggle-reply-like','del-reply','toggle-field','vote-poll','delete-post','save-profile','pin-to-profile','submit-report','mark-notifs-read','dm-del',...STAFF_ACTIONS,...OWNER_ACTIONS]);
+const WRITE_ACTIONS = new Set(['publish-post','submit-reply','submit-detail-reply','toggle-reply-like','del-reply','toggle-field','vote-poll','delete-post','save-profile','pin-to-profile','submit-report','mark-notifs-read','dm-del','toggle-follow','save-group','group-remove','group-transfer','group-claim','group-leave','group-disband','dismiss-bot-feedback','bot-command',...STAFF_ACTIONS,...OWNER_ACTIONS]);
 const PROFILE_FIELDS = ['name','handle','bio','flair','avatar','rankColor','pinnedPostId'];
 const OWNER_PROFILE_FIELDS = ['ownerBadgeColor','ownerBadgeAnim','rankHidden','rankOverride'];
+
+// V4: identity directory, private conversations and administration.
+let publicCodes={}, recentPresence={}, removedUsers={}, groupsCache={}, botFeedback={};
+let groupEditing='', chatTyping={}, chatReads={}, lastTypingAt=0, lastPresenceAt=0, botHistory=[], chatLoadTicket=0;
+const BOT_CHAT='yigvex_system_bot';
+const $v=id=>document.getElementById(id);
+const SERVER_TIME={'.sv':'timestamp'};
+function resetSocialV4(){publicCodes={};recentPresence={};removedUsers={};groupsCache={};botFeedback={};groupEditing='';chatTyping={};chatReads={};lastTypingAt=0;lastPresenceAt=0;botHistory=[];chatLoadTicket++;if($v('dmTyping'))$v('dmTyping').textContent='';if($v('dmSearch'))$v('dmSearch').value='';if($v('groupMemberList'))$v('groupMemberList').replaceChildren();if($v('groupManageButtons'))$v('groupManageButtons').replaceChildren();for(const [id,prop] of [['dmContactsList','_contactHtml'],['dmActiveHeader','_chatHead'],['notificationsList','_noticeHtml']]){const el=$v(id);if(el)delete el[prop];}}
+async function patchRoot(patch){if(Object.keys(patch).length)await fb('.json',{method:'PATCH',body:JSON.stringify(patch)});}
+async function ensureAccountKey(user){const uid=safeKey(user.uid),key=String(user.email||'').split('@')[0];if(!/^yg[0-9a-f]{48}$/.test(key))throw new Error('Geçersiz Yigvex hesabı.');if(await fb(`deleted/${uid}.json`))throw new Error('Bu hesap kalıcı olarak kaldırıldı.');let old=await fb(`accountKeys/${uid}.json`);if(!old){try{await fb(`accountKeys/${uid}.json`,{method:'PUT',body:JSON.stringify(key)});}catch(err){if(await fb(`accountKeys/${uid}.json`)!==key)throw err;}old=key;}if(old!==key)throw new Error('Hesap kimliği eşleşmiyor.');if(await fb(`bannedAliases/${key}.json`))throw new Error('Bu hesap adresi kalıcı olarak engellendi.');}
+async function ensurePublicCode(){assertSession();const uid=currentUser.uid;let code=await fb(`userCodes/${uid}.json`);if(!code){for(let i=0;i<5&&!code;i++){const candidate='YVX-'+randomHex(6).toUpperCase();try{await patchRoot({[`userCodes/${uid}`]:candidate,[`codeOwners/${candidate}`]:uid});code=candidate;}catch(err){code=await fb(`userCodes/${uid}.json`);if(!code&&i===4)throw err;}}}publicCodes[uid]=code;}
+function onlineNow(uid){return !removedUsers[uid]&&Number(recentPresence[uid]||0)>Date.now()-40000;}
+async function pingPresence(){if(!hasSession()||document.hidden||Date.now()-lastPresenceAt<18000)return;lastPresenceAt=Date.now();await fb(`presence/${currentUser.uid}.json`,{method:'PUT',body:JSON.stringify(SERVER_TIME)}).catch(()=>{});}
+function lookupCode(code){const c=String(code||'').trim().toUpperCase();return Object.keys(publicCodes).find(uid=>publicCodes[uid]===c&&userMeta[uid]&&!removedUsers[uid])||'';}
+function safeLocalRead(key,fallback){try{return JSON.parse(localStorage.getItem(userStorageKey(key))||'null')??fallback;}catch(_){return fallback;}}
+function safeLocalWrite(key,value){try{localStorage.setItem(userStorageKey(key),JSON.stringify(value));}catch(_){}}
+async function toggleFollowV4(uid){assertSession();if(uid===currentUser.uid||!userMeta[uid])return;const had=followList.includes(uid);await fb(`follows/${currentUser.uid}/${uid}.json`,had?{method:'DELETE'}:{method:'PUT',body:'true'});followList=had?followList.filter(x=>x!==uid):[...followList,uid];if(!had)pushNotif(uid,'user',`${currentUser.name} seni takip ediyor.`,'profile',currentUser.uid);renderAll();}
+// Remove access first, then purge the public data. The tombstone remains even if cleanup fails.
+async function eraseUser(uid){assertOwner();safeKey(uid);if(uid===currentUser.uid||roleOf(uid)==='owner')throw new Error('Owner hesabı kaldırılamaz.');const label=userMeta[uid]?.name||uid;if(!confirm(`${label} hesabı, gönderileri ve herkese açık etkileşimleri kalıcı olarak kaldırılacak. Devam edilsin mi?`))return false;
+  const old=await fb(`deleted/${uid}.json`),key=await fb(`accountKeys/${uid}.json`);
+  if(!old){const patch={[`deleted/${uid}`]:{deletedAt:SERVER_TIME},[`deletedPublic/${uid}`]:true};if(key)patch[`bannedAliases/${key}`]=uid;await patchRoot(patch);}else{const patch={[`deletedPublic/${uid}`]:true};if(key&&!await fb(`bannedAliases/${key}.json`))patch[`bannedAliases/${key}`]=uid;await patchRoot(patch);}
+  removedUsers[uid]=true;
+  const raw=await fb('posts.json'),patch={[`userMeta/${uid}`]:null,[`roles/${uid}`]:null,[`userCodes/${uid}`]:null,[`presence/${uid}`]:null,[`ownerPresence/${uid}`]:null,[`bookmarks/${uid}`]:null,[`notifications/${uid}`]:null,[`follows/${uid}`]:null};
+  for(const [pid,p] of Object.entries(raw||{})){if(!p||typeof p!=='object')continue;if(p.authorUid===uid){patch[`posts/${pid}`]=null;continue;}for(const field of ['likes','reposts','viewers','pollVotes'])if(p[field]&&Object.prototype.hasOwnProperty.call(p[field],uid))patch[`posts/${pid}/${field}/${uid}`]=null;for(const [rid,r] of Object.entries(p.replies||{})){if(r?.uid===uid)patch[`posts/${pid}/replies/${rid}`]=null;else if(r?.likes?.[uid])patch[`posts/${pid}/replies/${rid}/likes/${uid}`]=null;}}
+  // No moderator may read private conversations. Their retained messages are hidden in the updated interface.
+  try{await patchRoot(patch);}catch(err){addLog('Hesap silme (temizlik bekliyor)',uid);await syncAllFromFirebase();throw new Error('Erişim kapatıldı; bazı veriler temizlenemedi. Firebase üzerinden UID ile temizle.');}
+  addLog('Hesap silme',uid);delete userMeta[uid];delete publicCodes[uid];await syncAllFromFirebase();renderAll();return true;
+}
+async function officialNotify(target,text){assertOwner();text=String(text||'').trim();if(!text||text.length>500)throw new Error('Bildirim metni 1–500 karakter olmalı.');let ids=target==='all'?Object.keys(userMeta):target==='admins'?Object.keys(userMeta).filter(uid=>roleOf(uid)!=='user'):[findUidByHandleOrName(target)];ids=[...new Set(ids.filter(uid=>uid&&userMeta[uid]&&!removedUsers[uid]))];if(!ids.length)throw new Error('Bildirim alıcısı bulunamadı.');const patch={};for(const uid of ids){const id=newId('n');patch[`notifications/${uid}/${id}`]={id,senderUid:currentUser.uid,icon:'megaphone',message:text,linkType:'official',linkTarget:'',read:false,at:SERVER_TIME};}await patchRoot(patch);addLog('Resmî bildirim',`${target}: ${text}`);if(ids.includes(currentUser.uid))await syncAllFromFirebase();return ids.length;}
+function noticeIcon(n){if(n.linkType==='official')return 'megaphone';if(n.linkType==='dm'||n.linkType==='group')return 'mail';if(n.icon==='❤️'||n.icon==='heart')return 'heart';if(n.icon==='🔁'||n.icon==='repost')return 'repost';if(n.icon==='⚠️')return 'warning';return 'bell';}
+function renderNotificationsV4(){const el=$v('notificationsList');const html=notifications.map(n=>{const official=n.linkType==='official',meta=getMeta(n.senderUid);return `<div class="official-notice ${n.read?'':'unread'}"><div class="notice-symbol">${uiIcon(noticeIcon(n))}</div><div class="notice-content"><strong>${official?'Yigvex Yönetimi':escapeHtml(meta.name)}</strong> ${official?`<span class="verified-system">${uiIcon('checkCircle')} RESMÎ</span>`:''}<p>${escapeHtml(n.message)}</p><div class="notice-meta">${escapeHtml(relTime(n.at))}${official?' · Yönetim bildirimi':''}</div></div>${n.read?'':'<span class="online-dot" title="Okunmadı"></span>'}</div>`;}).join('')||'<div style="padding:30px;text-align:center;color:var(--muted);">Bildirim yok.</div>';if(el._noticeHtml!==html){el.innerHTML=html;el._noticeHtml=html;}}
+function isGroupChat(id=activeDmUid){return /^g_[a-f0-9]{32}$/.test(id||'');}
+function chatPath(id=activeDmUid){return isGroupChat(id)?`groups/${safeKey(id)}`:`dms/${threadId(id)}`;}
+function chatKey(id=activeDmUid){return isGroupChat(id)||id===BOT_CHAT?id:threadId(id);}
+function clearCompose(){dmReplyObj=null;dmEditMsgId=null;$v('dmComposeBar').style.display='none';$v('dmMsgInput').value='';}
+async function loadGroups(){if(!hasSession())return;const epoch=sessionEpoch,uid=currentUser.uid,index=await fb(`groupIndex/${uid}.json`),ids=Object.keys(index||{}).filter(x=>/^g_[a-f0-9]{32}$/.test(x));const found=await Promise.all(ids.map(async id=>{try{return [id,await fb(`groups/${id}.json`)];}catch(e){if(e.code==='permission-denied')return [id,null];throw e;}}));if(epoch!==sessionEpoch)return;groupsCache=Object.fromEntries(found.filter(([,g])=>g?.members?.[uid]));if(isGroupChat()&&!groupsCache[activeDmUid]){activeDmUid='';clearCompose();dmsStore={};} }
+async function chooseChat(id){assertSession();if(id!==BOT_CHAT&&!isGroupChat(id)&&(!userMeta[id]||id===currentUser.uid||removedUsers[id]))throw new Error('Kullanıcı bulunamadı.');if(isGroupChat(id)&&!groupsCache[id])throw new Error('Bu gruba erişilemiyor.');chatLoadTicket++;activeDmUid=id;dmsStore={};chatTyping={};chatReads={};clearCompose();switchView('dm');if(id!==BOT_CHAT)await loadConversation();scheduleSync(500);}
+async function loadConversation(){if(!hasSession()||!activeDmUid||activeDmUid===BOT_CHAT)return;const other=activeDmUid,epoch=sessionEpoch,ticket=++chatLoadTicket;if(!isGroupChat(other)&&!userMeta[other]){activeDmUid='';renderDms();return;}const id=chatKey(other);let thread;try{thread=isGroupChat(other)?groupsCache[other]||await fb(`${chatPath(other)}.json`):await fb(`${chatPath(other)}.json`);}catch(e){if(e.code==='permission-denied'){if(epoch===sessionEpoch&&other===activeDmUid){activeDmUid='';clearCompose();renderDms();}return;}throw e;}if(epoch!==sessionEpoch||ticket!==chatLoadTicket||other!==activeDmUid)return;dmsStore={[id]:thread?.messages||{}};chatTyping=thread?.typing||{};chatReads=thread?.reads||{};if(activeView==='dm')renderDms();}
+function dmAvatar(uid,group=null){const avatar=group?safeImageUrl(group.avatar):safeImageUrl(userMeta[uid]?.avatar);return `<span class="dm-avatar">${avatar?`<img src="${escapeHtml(avatar)}" alt="">`:uiIcon(group?'users':uid===BOT_CHAT?'bot':'user')}</span>`;}
+function groupMuted(id){return safeLocalRead('yg_group_mutes_v4',[]).includes(id);}
+function renderDms(){if(!hasSession())return;const q=$v('dmSearch').value.trim().toLowerCase(),contacts=$v('dmContactsList');const entries=[];const add=(id,name,sub,group=null)=>{if(q&&!`${name} ${sub}`.toLowerCase().includes(q))return;entries.push(`<button type="button" class="split-btn ${activeDmUid===id?'active':''}" data-action="select-dm" data-uid="${escapeHtml(id)}">${dmAvatar(id,group)}<span class="dm-contact-content"><span class="dm-contact-name">${escapeHtml(name)}${id===BOT_CHAT?uiIcon('checkCircle'):onlineNow(id)?'<span class="online-dot"></span>':''}</span><span class="dm-contact-id">${escapeHtml(sub)}</span></span></button>`);};add(BOT_CHAT,'YigvexBot','Resmî sistem asistanı');for(const [id,g] of Object.entries(groupsCache))add(id,g.name,`${Object.keys(g.members||{}).filter(u=>!removedUsers[u]).length} üye${groupMuted(id)?' · Sessiz':''}`,g);for(const [uid,m] of Object.entries(userMeta))if(uid!==currentUser.uid&&!removedUsers[uid]&&!personalFilters.blockedUids.includes(uid))add(uid,m.name,publicCodes[uid]||'ID hazırlanıyor');const contactHtml=entries.join('')||'<div style="padding:10px;color:var(--muted);font-size:.8rem">Sonuç yok.</div>';if(contacts._contactHtml!==contactHtml){contacts.innerHTML=contactHtml;contacts._contactHtml=contactHtml;}
+  const head=$v('dmActiveHeader'),box=$v('dmMessagesList'),typing=$v('dmTyping'),id=activeDmUid,near=box.scrollHeight-box.scrollTop-box.clientHeight<80,oldScroll=box.scrollTop,changed=box.dataset.conversation!==id;box.dataset.conversation=id;$v('dmMsgInput').disabled=!id;$v('dmSendForm').querySelector('button').disabled=!id;
+  let html='',header='',typingText='';if(!id){header='Sohbet için kişi seçin';html='<div style="padding:24px;text-align:center;color:var(--muted)">Bir Yigvex ID arat veya grup oluştur.</div>';}
+  else if(id===BOT_CHAT){header=`${dmAvatar(id)}<div class="dm-head-text"><strong>YigvexBot ${uiIcon('checkCircle')}</strong><span class="dm-contact-id">Resmî sistem asistanı · BOT</span></div>`;html=getBotHistory().map(m=>`<div class="bubble ${m.own?'out':'in'}"><div style="white-space:pre-wrap">${escapeHtml(m.text)}</div><span class="mono" style="font-size:.65rem;opacity:.7">${relTime(m.at)}</span></div>`).join('')+`<div class="bot-chip-row">${['/help','/id','/rank','/stats','/top','/updates','/rules','/ping','/report','/feedback'].map(c=>`<button class="btn-outline" data-action="bot-command" data-command="${c}">${c}</button>`).join('')}</div>`;}
+  else {const group=isGroupChat(id)?groupsCache[id]:null,person=userMeta[id];if(!group&&!person){activeDmUid='';return renderDms();}header=`${dmAvatar(id,group)}<div class="dm-head-text"><strong>${escapeHtml(group?.name||person.name)}</strong><span class="dm-contact-id">${group?`${Object.keys(group.members||{}).filter(u=>!removedUsers[u]).length} üye`:escapeHtml(publicCodes[id]||'')+(onlineNow(id)?' · Çevrimiçi':' · Çevrimdışı')}</span></div>${group?`<button class="btn-outline" data-action="manage-group">${uiIcon('settings')} Grup</button>`:''}`;
+    const msgs=Object.values(dmsStore[chatKey(id)]||{}).filter(m=>!removedUsers[m.senderUid]).sort((a,b)=>a.at-b.at);const path=chatPath(id);const current=Date.now();typingText=Object.entries(chatTyping).filter(([u,t])=>u!==currentUser.uid&&userMeta[u]&&current-Number(t)<7000).map(([u])=>userMeta[u].name).join(', ');if(typingText)typingText+=' yazıyor…';
+    if(!document.hidden){if(group){const latest=Math.max(0,...msgs.map(m=>Number(m.at)||0));if(latest>Number(chatReads[currentUser.uid]||0)){chatReads[currentUser.uid]=Date.now();fb(`${path}/reads/${currentUser.uid}.json`,{method:'PUT',body:JSON.stringify(SERVER_TIME)}).catch(()=>{});}}else for(const m of msgs){if(m.recipientUid===currentUser.uid&&!m.seen&&!m._markingSeen){m._markingSeen=true;fb(`${path}/messages/${safeKey(m.id)}/seen.json`,{method:'PUT',body:'true'}).then(()=>{m.seen=true;}).catch(()=>{}).finally(()=>{delete m._markingSeen;});}}}
+    const map=Object.fromEntries(msgs.map(m=>[m.id,m]));html=msgs.map(m=>{const own=m.senderUid===currentUser.uid,reply=m.replyId?map[m.replyId]:(m.replyTo&&map[m.replyTo.id]?m.replyTo:null),replyId=m.replyId||m.replyTo?.id;const label=group?(userMeta[m.senderUid]?.name||'Üye'):m.senderName,seen=group?Object.keys(group.members||{}).filter(u=>u!==currentUser.uid&&!removedUsers[u]&&Number(chatReads[u]||0)>=Number(m.at)).length:0;return `<div class="bubble ${own?'out':'in'}" data-mid="${escapeHtml(m.id)}">${group&&!own?`<strong style="font-size:.72rem">${escapeHtml(label)}</strong>`:''}${replyId?`<button class="dm-quote" data-action="dm-jump" data-id="${escapeHtml(replyId)}">${escapeHtml(reply?(reply.senderName||userMeta[reply.senderUid]?.name||'Üye')+': '+String(reply.text).slice(0,70):'Yanıtlanan mesaj kaldırıldı')}</button>`:''}<div style="white-space:pre-wrap">${escapeHtml(m.text)}${m.edited?' <small>(düzenlendi)</small>':''}</div><div class="dm-meta-row"><div><button class="dm-mini-act" data-action="dm-reply" data-id="${escapeHtml(m.id)}" title="Yanıtla">${uiIcon('reply')}</button>${own?`<button class="dm-mini-act" data-action="dm-edit" data-id="${escapeHtml(m.id)}" title="Düzenle">${uiIcon('edit')}</button><button class="dm-mini-act" data-action="dm-del" data-id="${escapeHtml(m.id)}" title="Sil">${uiIcon('trash')}</button>`:''}</div><span>${escapeHtml(relTime(m.at))}${own?(group?` · ${seen} okudu`:(m.seen?' ✓✓':' ✓')):''}</span></div></div>`;}).join('')||'<div style="padding:20px;text-align:center;color:var(--muted)">İlk mesajı gönder.</div>';}
+  if(head._chatHead!==header){head.innerHTML=header;head._chatHead=header;}typing.textContent=typingText;if(box._uxMessageHtml!==html){box.innerHTML=html;box._uxMessageHtml=html;if(changed||near)box.scrollTop=box.scrollHeight;else box.scrollTop=oldScroll;}
+}
+async function sendTyping(){if(!hasSession()||!activeDmUid||activeDmUid===BOT_CHAT||Date.now()-lastTypingAt<2200||!$v('dmMsgInput').value.trim())return;lastTypingAt=Date.now();const id=activeDmUid,epoch=sessionEpoch;try{if(!isGroupChat(id)&&!dmsStore[chatKey(id)])return;await fb(`${chatPath(id)}/typing/${currentUser.uid}.json`,{method:'PUT',body:JSON.stringify(SERVER_TIME)});}catch(_){}if(epoch!==sessionEpoch)return;}
+async function sendDm(){if(!canWrite()||!activeDmUid)return;const inp=$v('dmMsgInput'),text=inp.value.trim();if(!text||text.length>1000)throw new Error('Mesaj 1–1000 karakter olmalı.');if(activeDmUid===BOT_CHAT){await runBot(text);clearCompose();renderDms();return;}if(containsBannedWord(text)&&!isOwner())throw new Error('Mesaj engellenen bir kelime içeriyor.');const id=activeDmUid,uid=currentUser.uid,epoch=sessionEpoch,group=isGroupChat(id),edit=dmEditMsgId,reply=dmReplyObj,path=chatPath(id);if(!group)await ensureConversation(id);assertSameSession(epoch,uid);if(id!==activeDmUid)return;const old=edit?dmsStore[chatKey(id)]?.[edit]:null;if(edit){if(old?.senderUid!==uid)throw new Error('Yalnızca kendi mesajınızı düzenleyebilirsiniz.');await fb(`${path}/messages/${safeKey(edit)}.json`,{method:'PATCH',body:JSON.stringify({text,edited:true})});}else{const mid=newId('dm'),msg=group?{id:mid,senderUid:uid,text,edited:false,at:SERVER_TIME,...(reply?{replyId:reply.id}:{})}:{id:mid,senderUid:uid,recipientUid:id,senderName:currentUser.name,senderHandle:currentUser.handle,text,seen:false,edited:false,at:Date.now(),...(reply?{replyTo:reply}:{})};await fb(`${path}/messages/${mid}.json`,{method:'PUT',body:JSON.stringify(msg)});if(!group)pushNotif(id,'mail',`${currentUser.name} sana özel mesaj gönderdi.`,'dm',uid);else for(const member of Object.keys(groupsCache[id]?.members||{})){if(member!==uid&&!removedUsers[member])pushNotif(member,'mail',`${groupsCache[id].name}: ${currentUser.name} yeni mesaj gönderdi.`,'group',id);}}
+  await fb(`${path}/typing/${uid}.json`,{method:'DELETE'}).catch(()=>{});assertSameSession(epoch,uid);if(id===activeDmUid){if(inp.value.trim()===text)clearCompose();if(group)await loadGroups();await loadConversation();}}
+async function messageAction(act,id){if(!activeDmUid||activeDmUid===BOT_CHAT)return;safeKey(id);const key=chatKey(),path=chatPath(),m=dmsStore[key]?.[id];if(act==='dm-jump'){const el=[...$v('dmMessagesList').querySelectorAll('[data-mid]')].find(x=>x.dataset.mid===id);if(!el)return showToast('Yanıtlanan mesaj artık görünmüyor.');el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('dm-highlight');setTimeout(()=>el.classList.remove('dm-highlight'),1200);return;}if(!m)return;if(act==='dm-del'){if(m.senderUid!==currentUser.uid)return;if(!confirm('Mesaj silinsin mi?'))return;await fb(`${path}/messages/${id}.json`,{method:'DELETE'});if(dmsStore[key])delete dmsStore[key][id];return renderDms();}if(act==='dm-reply'){dmEditMsgId=null;dmReplyObj={id,senderName:m.senderName||userMeta[m.senderUid]?.name||'Üye',text:String(m.text).slice(0,70)};$v('dmComposeText').textContent='Yanıtlanıyor: '+dmReplyObj.text;}else if(act==='dm-edit'){if(m.senderUid!==currentUser.uid)return;dmReplyObj=null;dmEditMsgId=id;$v('dmMsgInput').value=m.text;$v('dmComposeText').textContent='Mesaj düzenleniyor';}$v('dmComposeBar').style.display='flex';$v('dmMsgInput').focus();}
+function groupMemberIds(text){const tokens=String(text||'').trim().split(/[\s,;]+/).filter(Boolean),out=[];for(const c of tokens){const uid=lookupCode(c);if(!uid)throw new Error('Kullanıcı bulunamadı: '+c);if(uid!==currentUser.uid&&!out.includes(uid))out.push(uid);}if(out.length>30)throw new Error('Bir işlemde en fazla 30 üye eklenebilir.');return out;}
+function renderGroupModal(id=''){groupEditing=id;const g=groupsCache[id],admin=g?.ownerUid===currentUser.uid;$v('groupModalTitle').textContent=g?'Grup bilgileri':'Yeni grup';$v('groupName').value=g?.name||'';$v('groupPhoto').value='';$v('groupMembers').value='';$v('groupFormFields').style.display=!g||admin?'flex':'none';$v('groupMemberList').innerHTML=g?Object.keys(g.members||{}).filter(uid=>!removedUsers[uid]).map(uid=>`<div class="group-member">${dmAvatar(uid)}<span>${escapeHtml(userMeta[uid]?.name||'Üye')} <small>${escapeHtml(publicCodes[uid]||'')}${uid===g.ownerUid?' · Yönetici':''}</small></span>${admin&&uid!==currentUser.uid?`<button class="btn-outline" data-action="group-transfer" data-uid="${escapeHtml(uid)}">Yönetici yap</button><button class="btn-outline btn-danger" data-action="group-remove" data-uid="${escapeHtml(uid)}">Çıkar</button>`:''}</div>`).join(''):'';$v('groupManageButtons').innerHTML=g?`<button class="btn-outline" data-action="group-mute">${groupMuted(id)?'Sesi aç':'Sessize al'}</button>${removedUsers[g.ownerUid]?'<button class="btn-outline" data-action="group-claim">Yönetimi devral</button>':''}${admin?'<button class="btn-outline btn-danger" data-action="group-disband">Grubu sil</button>':'<button class="btn-outline btn-danger" data-action="group-leave">Gruptan ayrıl</button>'}`:'';openModal('groupModal');}
+async function saveGroup(){assertSession();if(!canWrite())return;const uid=currentUser.uid,id=groupEditing,g=groupsCache[id],name=$v('groupName').value.trim(),members=groupMemberIds($v('groupMembers').value),file=$v('groupPhoto').files[0];if(!name||name.length>50)throw new Error('Grup adı 1–50 karakter olmalı.');let avatar=g?.avatar||'';const epoch=sessionEpoch;if(file)avatar=await compressImage(file,256,.8);assertSameSession(epoch,uid);const patch={};let gid=id;if(!g){gid=newId('g');const all=[uid,...members];patch[`groups/${gid}`]={name,avatar,ownerUid:uid,createdAt:SERVER_TIME,members:Object.fromEntries(all.map(u=>[u,true]))};for(const member of all)patch[`groupIndex/${member}/${gid}`]=true;}else{if(g.ownerUid!==uid)throw new Error('Yalnızca grup yöneticisi düzenleyebilir.');patch[`groups/${id}/name`]=name;patch[`groups/${id}/avatar`]=avatar;for(const u of members){if(!g.members[u]){patch[`groups/${id}/members/${u}`]=true;patch[`groupIndex/${u}/${id}`]=true;}}}await patchRoot(patch);closeModal('groupModal');await loadGroups();await chooseChat(gid);showToast('Grup kaydedildi.');}
+async function groupAction(act,target){assertSession();const id=groupEditing,g=groupsCache[id],uid=currentUser.uid;if(!g)throw new Error('Grup bulunamadı.');if(act==='group-mute'){const muted=safeLocalRead('yg_group_mutes_v4',[]);safeLocalWrite('yg_group_mutes_v4',muted.includes(id)?muted.filter(x=>x!==id):[...muted,id]);updateUI();renderDms();return renderGroupModal(id);}if(act==='group-claim'){if(!removedUsers[g.ownerUid])throw new Error('Grubun yöneticisi mevcut.');await fb(`groups/${id}/ownerUid.json`,{method:'PUT',body:JSON.stringify(uid)});}else if(act==='group-transfer'){if(g.ownerUid!==uid||!g.members[target]||!confirm('Grup yöneticisi değiştirilsin mi?'))return;await fb(`groups/${id}/ownerUid.json`,{method:'PUT',body:JSON.stringify(target)});}else if(act==='group-remove'){if(g.ownerUid!==uid||target===uid||!confirm('Üye gruptan çıkarılsın mı?'))return;await patchRoot({[`groups/${id}/members/${target}`]:null,[`groupIndex/${target}/${id}`]:null});}else if(act==='group-leave'){if(g.ownerUid===uid)throw new Error('Önce yöneticiliği devredin.');if(!confirm('Gruptan ayrılmak istiyor musunuz?'))return;await patchRoot({[`groups/${id}/members/${uid}`]:null,[`groupIndex/${uid}/${id}`]:null});}else if(act==='group-disband'){if(g.ownerUid!==uid||!confirm('Grup ve mesajları kalıcı olarak silinsin mi?'))return;const patch={[`groups/${id}`]:null};for(const member of Object.keys(g.members||{}))patch[`groupIndex/${member}/${id}`]=null;await patchRoot(patch);}await loadGroups();if(groupsCache[id])renderGroupModal(id);else{closeModal('groupModal');activeDmUid='';}renderDms();}
+function getBotHistory(){if(!botHistory.length){botHistory=safeLocalRead('yg_bot_history_v4',[]);if(!botHistory.length){botHistory=[{own:false,text:'Merhaba! Ben YigvexBot. Yigvex’e hoş geldin. /help yazarak komutlarımı görebilirsin.',at:Date.now()}];safeLocalWrite('yg_bot_history_v4',botHistory);}}if(!safeLocalRead('yg_bot_updates_v4',false)){botHistory.push({own:false,text:'Yeni güncelleme: Yigvex ID, grup sohbetleri ve resmî bildirimler hazır. /updates ile ayrıntıları gör.',at:Date.now()});safeLocalWrite('yg_bot_history_v4',botHistory);safeLocalWrite('yg_bot_updates_v4',true);}return botHistory;}
+function botSay(text,own=false){getBotHistory().push({own,text:String(text),at:Date.now()});botHistory=botHistory.slice(-80);safeLocalWrite('yg_bot_history_v4',botHistory);}
+function maybeRankMessage(){if(!hasSession())return;const rank=resolveDisplayedRank(getMeta(currentUser.uid));if(!rank)return;const previous=safeLocalRead('yg_bot_rank_v4','');if(previous&&VALID_RANKS.indexOf(rank)<VALID_RANKS.indexOf(previous))botSay(`Tebrikler! Yeni rütben: ${rank}.`);safeLocalWrite('yg_bot_rank_v4',rank);}
+async function runBot(text){assertSession();const epoch=sessionEpoch,uid=currentUser.uid;botSay(text,true);const [cmd,...args]=text.trim().split(/\s+/),rest=args.join(' ');let answer='';switch(cmd.toLowerCase()){case '/help':answer='Komutlarım:\n/id — Yigvex ID\n/rank — Rütbe\n/stats — İstatistiklerin\n/top — Liderlik\n/updates — Güncellemeler\n/rules — Kurallar\n/ping — Bağlantı\n/report metin — Şikâyet\n/feedback metin — Öneri';break;case '/id':answer='Yigvex ID: '+(publicCodes[uid]||'Hazırlanıyor');break;case '/rank':answer='Rütben: '+(resolveDisplayedRank(getMeta(uid))||'Gizli')+' · '+Math.floor((getMeta(uid).activeSeconds||0)/60)+' dk aktif';break;case '/stats':{const mine=posts.filter(p=>p.authorUid===uid);answer=`Gönderi: ${mine.length}\nAlınan beğeni: ${mine.reduce((n,p)=>n+(p.likes||[]).length,0)}\nRepost: ${posts.filter(p=>(p.reposts||[]).includes(uid)).length}\nAktif dakika: ${Math.floor((getMeta(uid).activeSeconds||0)/60)}`;break;}case '/top':answer=Object.entries(userMeta).sort((a,b)=>(b[1].activeSeconds||0)-(a[1].activeSeconds||0)).slice(0,5).map(([u,m],i)=>`${i+1}. ${m.name} · ${resolveDisplayedRank(m)||'Gizli'}`).join('\n')||'Henüz sıralama yok.';break;case '/updates':answer='Yigvex v4: Benzersiz kullanıcı ID’si, özel grup sohbetleri, resmî bildirimler, tek renkli simgeler ve YigvexBot eklendi.';break;case '/rules':answer='Saygılı ol. Spam, taciz, kimliğe bürünme ve özel bilgilerin izinsiz paylaşılması yasaktır. Site kurallarına uy; sorunları /report ile yönetime bildir.';break;case '/ping':{const t=performance.now();await fb('config.json');answer=`Firebase isteği: ${Math.round(performance.now()-t)} ms.`;break;}case '/feedback':case '/report':if(!rest){answer=`Kullanım: ${cmd} mesajın`;break;}if(rest.length>1000)throw new Error('En fazla 1000 karakter.');await fb(`botFeedback/${newId('bf')}.json`,{method:'PUT',body:JSON.stringify({uid,kind:cmd==='/report'?'report':'feedback',text:rest,at:SERVER_TIME})});answer='Mesajın yönetime iletildi.';break;default:answer='Ben komut tabanlı bir sistem asistanıyım. /help yazarak seçenekleri görebilirsin.';}assertSameSession(epoch,uid);botSay(answer);}
+async function handleSocialAction(act,btn){if(act==='copy-user-code'){const code=publicCodes[btn.dataset.uid];if(code){await navigator.clipboard.writeText(code);showToast('Yigvex ID kopyalandı.');}return true;}if(act==='create-group'){renderGroupModal();return true;}if(act==='manage-group'){renderGroupModal(activeDmUid);return true;}if(act==='save-group'){await saveGroup();return true;}if(['group-mute','group-transfer','group-remove','group-claim','group-leave','group-disband'].includes(act)){await groupAction(act,btn.dataset.uid);return true;}if(act==='bot-command'){if(btn.dataset.command==='/feedback'||btn.dataset.command==='/report'){$v('dmMsgInput').value=btn.dataset.command+' ';$v('dmMsgInput').focus();}else{await runBot(btn.dataset.command);renderDms();}return true;}if(act==='dismiss-bot-feedback'){assertStaff();await fb(`botFeedback/${safeKey(btn.dataset.id)}.json`,{method:'DELETE'});delete botFeedback[btn.dataset.id];renderAdmin();return true;}return false;}
+
 
 function hasSession() {
   const user=authClient?.currentUser;
@@ -3094,13 +3165,13 @@ function loadPersonalState() {
 async function fb(path, opts = {}) {
   const user = authClient?.currentUser, epoch = sessionEpoch;
   if (!user?.uid) throw new Error('Hesabınızla giriş yapın.');
-  if (!/^[A-Za-z0-9_/-]+\.json(?:\?[^#]*)?$/.test(path) || path.includes('..')) throw new Error('İzin verilmeyen veri yolu.');
+  if (path!=='.json' && (!/^[A-Za-z0-9_/-]+\.json(?:\?[^#]*)?$/.test(path) || path.includes('..'))) throw new Error('İzin verilmeyen veri yolu.');
   const controller = new AbortController(); pendingRequests.add(controller);
   const timeout = setTimeout(() => controller.abort(), 15000);
   try {
     const token = await user.getIdToken();
     if (epoch !== sessionEpoch || authClient.currentUser?.uid !== user.uid) throw new Error('Oturum değişti.');
-    const url = new URL(`${FIREBASE_URL}/${path}`); url.searchParams.set('auth', token);
+    const url = new URL(path==='.json'?`${FIREBASE_URL}.json`:`${FIREBASE_URL}/${path}`); url.searchParams.set('auth', token);
     if(FIREBASE_EMULATOR_NAMESPACE)url.searchParams.set('ns',FIREBASE_EMULATOR_NAMESPACE);
     const res = await fetch(url.toString(), {
       ...opts, headers: { ...(opts.body ? { 'Content-Type': 'application/json' } : {}), ...(opts.headers || {}) },
@@ -3182,6 +3253,7 @@ async function firebaseCredential(alias,password) {
 async function issueGate(user, accessCode, retry=true) {
   const info=await user.getIdTokenResult(true),authTime=Number(info.claims.auth_time),uid=safeKey(user.uid);
   if(!Number.isInteger(authTime)||authTime<=0)throw new Error('Firebase hesap oturumu doğrulanamadı.');
+  await ensureAccountKey(user);
   const proof=await digestHex('yigvex:site-access:v1:'+accessCode);
   try {
     await fb(`gateAttempts/${uid}.json`,{method:'PUT',body:JSON.stringify({proof,authTime,at:{'.sv':'timestamp'}})});
@@ -3249,6 +3321,7 @@ function resetSession({preserveGateFields=false}={}) {
   activationTicket++; syncTicket++; actionTicket++; sessionStarting=false; activationUid=''; syncing=false; actionBusy=false;
   clearTimeout(syncTimer); clearTimeout(sessionExpiryTimer); syncTimer=null; sessionExpiryTimer=null;
   lastSyncSignature=''; activityPending=0; sessionGrant=null; pendingRecoveryCode='';
+  resetSocialV4();
   document.querySelectorAll('.modal-backdrop').forEach(m => closeModal(m.id));
   currentUser={uid:'',name:'',email:'',handle:'',role:'user',authenticated:false};
   systemConfig={...DEFAULT_CONFIG}; trustedRoles=Object.create(null); ownerPresence=Object.create(null); privateBookmarks=Object.create(null);
@@ -3304,6 +3377,7 @@ async function activateSession(user) {
   try {
     const tokenInfo=await user.getIdTokenResult(true),claims=tokenInfo.claims||{};
     if(!Number.isInteger(Number(claims.auth_time)))throw new Error('Firebase oturumu doğrulanamadı. Yeniden giriş yapın.');
+    await ensureAccountKey(user);
     const grant=await fb(`authSessions/${safeKey(user.uid)}.json`);
     if(!grant || typeof grant.sessionId!=='string' || !['user','owner'].includes(grant.role) || grant.authTime!==Number(claims.auth_time) || !Number.isFinite(grant.expiresAt) || grant.expiresAt<=Date.now()) throw new Error('Oturum süresi doldu veya başka bir giriş yapıldı. Yeniden giriş yapın.');
     let profile=await fb(`userMeta/${user.uid}.json`);
@@ -3317,6 +3391,8 @@ async function activateSession(user) {
     sessionGrant={uid:user.uid,sessionId:grant.sessionId,role:grant.role,expiresAt:grant.expiresAt};
     currentUser={uid:user.uid,name:profile.name,email:'',handle:profile.handle,role:'user',authenticated:true};
     userMeta[user.uid]=profile;loadPersonalState();
+    await ensurePublicCode();
+    await pingPresence();
     await syncAllFromFirebase(true);
     if(!hasSession() || epoch!==sessionEpoch)return;
     document.getElementById('auth-gate').style.display='none';
@@ -3339,6 +3415,7 @@ async function handleLogin(mode='login') {
   const recoveryCode=document.getElementById('gateRecoveryCode').value.trim();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254)return gateMessage('Hesap adresini e-posta biçiminde yazın; gerçek bir adres olması gerekmiyor.');
   if(mode==='register'&&(name.length<2||name.length>24))return gateMessage('Takma isim 2–24 karakter olmalı.');
+  if(mode==='register'&&name.toLowerCase()==='yigvexbot')return gateMessage('YigvexBot resmî sistem hesabıdır. Farklı bir isim seç.');
   if(password.length<4||password.length>128)return gateMessage('Hesap şifreniz 4–128 karakter olmalı.');
   if(!accessCode || accessCode.length>128)return gateMessage('Site erişim şifresini girin.');
   if(mode==='recover'&&!recoveryCode)return gateMessage('Kayıt olurken verilen kurtarma kodunu girin.');
@@ -3439,19 +3516,19 @@ async function initAuthentication() {
 
 function normalizePost(raw, key) {
   const obj = raw && typeof raw === 'object' ? raw : {};
-  const keys = map => map && typeof map === 'object' && !Array.isArray(map) ? Object.keys(map).filter(uid => map[uid] === true) : [];
+  const keys = map => map && typeof map === 'object' && !Array.isArray(map) ? Object.keys(map).filter(uid => map[uid] === true && !removedUsers[uid]) : [];
   const likes = keys(obj.likes), reposts = keys(obj.reposts);
-  const poll = obj.poll?.options ? {options:Object.values(obj.poll.options).map((option,i) => ({text:String(option?.text || ''), votes:Object.entries(obj.pollVotes || {}).filter(([,v]) => v === i).map(([uid]) => uid)}))} : null;
+  const poll = obj.poll?.options ? {options:Object.values(obj.poll.options).map((option,i) => ({text:String(option?.text || ''), votes:Object.entries(obj.pollVotes || {}).filter(([uid,v]) => v === i && !removedUsers[uid]).map(([uid]) => uid)}))} : null;
   return {...obj, id:key, authorUid:String(obj.authorUid || ''), authorName:String(obj.authorName || 'Üye'), authorHandle:String(obj.authorHandle || ''),
     text:String(obj.text || ''), createdAt:finiteCount(obj.createdAt), views:keys(obj.viewers).length, likes,reposts,poll,
     bookmarks:privateBookmarks[key] ? [currentUser.uid] : [], images:Array.isArray(obj.images) ? obj.images.map(safeImageUrl).filter(Boolean).slice(0,4) : [],
-    replies:Object.entries(obj.replies || {}).filter(([,r]) => r && typeof r === 'object').map(([id,r]) => ({...r,id,likes:keys(r.likes)})).sort((a,b) => finiteCount(a.at)-finiteCount(b.at))};
+    replies:Object.entries(obj.replies || {}).filter(([,r]) => r && typeof r === 'object' && !removedUsers[r.uid]).map(([id,r]) => ({...r,id,likes:keys(r.likes)})).sort((a,b) => finiteCount(a.at)-finiteCount(b.at))};
 }
 function applyRoles() {
   currentUser.role = roleOf(currentUser.uid);
   Object.keys(userMeta).forEach(uid => { userMeta[uid].role = roleOf(uid); });
   if (!isStaff()) {
-    reports = []; auditLogs = [];
+    reports = []; auditLogs = []; botFeedback={};
     document.getElementById('cmdTerminal').replaceChildren();
     for (const id of ['admin-tab-users','admin-tab-reports','admin-tab-logs']) document.getElementById(id).replaceChildren();
     if (activeView === 'admin') switchView('home');
@@ -3476,31 +3553,38 @@ async function syncAllFromFirebase(throwOnError = false) {
     const [roles,owners] = await Promise.all([fb('roles.json'),fb('ownerPresence.json')]);
     if (epoch !== sessionEpoch) return;
     trustedRoles = Object.assign(Object.create(null), roles || {}); ownerPresence = Object.assign(Object.create(null),owners || {}); applyRoles();
-    const [cfg,pObj,mObj,nObj,bObj] = await Promise.all([
-      fb('config.json'),fb('posts.json'),fb('userMeta.json'),fb(`notifications/${uid}.json`),fb(`bookmarks/${uid}.json`)
+    let [cfg,pObj,mObj,nObj,bObj,cObj,prObj,followObj,deletedObj] = await Promise.all([
+      fb('config.json'),fb('posts.json'),fb('userMeta.json'),fb(`notifications/${uid}.json`),fb(`bookmarks/${uid}.json`),fb('userCodes.json'),fb('presence.json'),fb(`follows/${uid}.json`),fb('deletedPublic.json')
     ]);
     if (epoch !== sessionEpoch) return;
     if (cfg) { systemConfig = { ...DEFAULT_CONFIG, ...Object.fromEntries(Object.keys(DEFAULT_CONFIG).filter(key=>Object.prototype.hasOwnProperty.call(cfg,key)).map(key=>[key,cfg[key]])) }; } else systemConfig = {...DEFAULT_CONFIG};
-    userMeta = mObj || {}; privateBookmarks = bObj || {};
+    publicCodes=cObj||{}; recentPresence=prObj||{}; removedUsers=deletedObj||{};
+    userMeta=Object.fromEntries(Object.entries(mObj||{}).filter(([id])=>!removedUsers[id])); privateBookmarks=bObj||{};
+    if(!safeLocalRead('yg_follow_migrated_v4',false)){const legacy=safeLocalRead('yigvex_follow_v2',[]);const valid=Array.isArray(legacy)?legacy.filter(id=>typeof id==='string'&&id!==uid&&userMeta[id]&&!removedUsers[id]):[];if(valid.length&&!followObj){const patch=Object.fromEntries(valid.map(id=>[`follows/${uid}/${id}`,true]));try{await patchRoot(patch);followObj=Object.fromEntries(valid.map(id=>[id,true]));}catch(_){/* Existing follow state remains local until the next synchronization. */}}if(followObj||!valid.length)safeLocalWrite('yg_follow_migrated_v4',true);}
+    followList=Object.keys(followObj||{}).filter(id=>userMeta[id]);
     Object.keys(userMeta).forEach(id => { userMeta[id].role = roleOf(id); userMeta[id].avatar = safeImageUrl(userMeta[id].avatar); });
     if (!userMeta[uid] || (userMeta[uid].shadowbanned && !isOwner())) { await logout(); gateMessage('Bu hesabın erişimi sınırlandırılmış.'); return; }
+    if(epoch!==sessionEpoch)return;
     currentUser.name = getMeta(uid).name; currentUser.handle = getMeta(uid).handle;
-    posts = Object.entries(pObj || {}).filter(([,p]) => p && typeof p === 'object').map(([id,p]) => normalizePost(p,id)).sort((a,b) => b.createdAt-a.createdAt);
-    notifications = Object.entries(nObj || {}).map(([id,n]) => ({...n,id})).sort((a,b) => finiteCount(b.at)-finiteCount(a.at));
+    posts = Object.entries(pObj || {}).filter(([,p]) => p && typeof p === 'object' && !removedUsers[p.authorUid]).map(([id,p]) => normalizePost(p,id)).sort((a,b) => b.createdAt-a.createdAt);
+    notifications = Object.entries(nObj || {}).filter(([,n])=>!removedUsers[n.senderUid]||n.linkType==='official').map(([id,n]) => ({...n,id})).sort((a,b) => finiteCount(b.at)-finiteCount(a.at));
     if (activeView === 'admin' && isStaff()) {
-      const rp = await fb('reports.json'); reports = Object.entries(rp || {}).map(([id,r]) => ({...r,id})).sort((a,b) => b.at-a.at);
+      const [rp,bf]=await Promise.all([fb('reports.json'),fb('botFeedback.json')]); reports = Object.entries(rp || {}).map(([id,r]) => ({...r,id})).sort((a,b) => b.at-a.at); botFeedback=bf||{};
       if (isOwner()) { const lg = await fb('auditLogs.json'); auditLogs = Object.values(lg || {}).sort((a,b) => b.at-a.at); }
     }
-    if (activeView === 'dm' && activeDmUid) await loadConversation();
+    if (activeView==='dm') { await loadGroups(); if(activeDmUid)await loadConversation(); }
+    await pingPresence();
+    getBotHistory(); maybeRankMessage();
     if (epoch !== sessionEpoch) return;
     applyRoles();
-    const signature = JSON.stringify([systemConfig,posts,userMeta,notifications,reports,auditLogs,trustedRoles,ownerPresence]);
+    const signature = JSON.stringify([systemConfig,posts,userMeta,notifications,reports,auditLogs,trustedRoles,ownerPresence,publicCodes,recentPresence,groupsCache,botFeedback,followList,removedUsers]);
     if (signature !== lastSyncSignature) { lastSyncSignature = signature; updateUI(); renderAll(); }
     const status = document.getElementById('connectionStatus'); status.hidden = true;
   } catch(error) {
     if (epoch !== sessionEpoch) return;
     if (error.code === 'permission-denied') {
-      resetSession(); gateMessage('Erişim doğrulanamadı. Yeniden giriş yapın; sorun sürerse site yöneticisine bildirin.');
+      const removed=await fb(`deleted/${uid}.json`).catch(()=>null);
+      resetSession(); gateMessage(removed?'Bu hesap kalıcı olarak kaldırıldı.':'Erişim doğrulanamadı. Yeniden giriş yapın; sorun sürerse site yöneticisine bildirin.');
       if (authClient) await authApi.signOut(authClient).catch(() => {});
     } else {
       const status = document.getElementById('connectionStatus'); status.textContent = 'Bağlantı kesildi. Yeniden bağlanılıyor…'; status.hidden = false;
@@ -3583,14 +3667,7 @@ async function downloadFullBackup() {
   showToast('Yönetim dışa aktarımı hazır. Özel mesajlar ve kişisel kayıtlar dahil edilmez.');
 }
 function threadId(otherUid) { assertSession(); safeKey(otherUid); if(otherUid === currentUser.uid) throw new Error('Kendi hesabınıza mesaj gönderemezsiniz.'); return [currentUser.uid,otherUid].sort().join('__'); }
-async function loadConversation() {
-  if (!hasSession() || !activeDmUid) return;
-  const other = activeDmUid, id=threadId(other), epoch=sessionEpoch;
-  const thread = await fb(`dms/${id}.json`);
-  if(epoch !== sessionEpoch || other !== activeDmUid) return;
-  dmsStore = thread ? {[id]:thread.messages || {}} : {[id]:{}};
-  if(activeView === 'dm') renderDms();
-}
+
 async function ensureConversation(otherUid) {
   const id=threadId(otherUid); let thread=await fb(`dms/${id}.json`);
   if (!thread) {
@@ -3600,31 +3677,7 @@ async function ensureConversation(otherUid) {
   }
   return id;
 }
-async function sendDm() {
-  if (!canWrite() || !activeDmUid) return;
-  const input=document.getElementById('dmMsgInput'),draft=input.value,text=draft.trim();
-  if(!text || text.length>1000) throw new Error('Mesaj 1–1000 karakter olmalı.');
-  const hit=containsBannedWord(text);if(hit && !isOwner()) throw new Error('Mesajınız engellenen bir kelime içeriyor.');
-  const epoch=sessionEpoch,uid=currentUser.uid,other=activeDmUid,editId=dmEditMsgId;
-  const replyKey=JSON.stringify(dmReplyObj),replyTo=dmReplyObj?JSON.parse(replyKey):null;
-  const previous=editId?dmsStore[threadId(other)]?.[editId]:null;
-  if(editId&&(!previous||previous.senderUid!==uid||previous.recipientUid!==other))throw new Error('Yalnızca kendi mesajınızı düzenleyebilirsiniz.');
-  const id=await ensureConversation(other);assertSameSession(epoch,uid);
-  if(editId) {
-    await fb(`dms/${id}/messages/${safeKey(editId)}.json`,{method:'PATCH',body:JSON.stringify({text,edited:true})});
-    if(dmsStore[id]?.[editId])Object.assign(dmsStore[id][editId],{text,edited:true});
-  } else {
-    const msg={id:newId('dm'),senderUid:uid,recipientUid:other,senderName:currentUser.name,senderHandle:currentUser.handle,text,seen:false,edited:false,at:Date.now()};
-    if(replyTo) msg.replyTo=replyTo;
-    await fb(`dms/${id}/messages/${msg.id}.json`,{method:'PUT',body:JSON.stringify(msg)});
-    if(activeDmUid===other){dmsStore[id]=dmsStore[id]||{};dmsStore[id][msg.id]=msg;}
-    pushNotif(other,'✉️',`${currentUser.name} sana özel mesaj gönderdi.`,'dm',currentUser.uid);
-  }
-  if(activeDmUid===other) {
-    if(input.value===draft&&dmEditMsgId===editId&&JSON.stringify(dmReplyObj)===replyKey){input.value='';dmReplyObj=null;dmEditMsgId=null;document.getElementById('dmComposeBar').style.display='none';}
-    renderDms();
-  }
-}
+
 async function flushActivity() {
   if (!hasSession() || document.hidden || heartbeatBusy || activityPending < 1) return;
   heartbeatBusy=true;
@@ -3730,7 +3783,7 @@ async function runSafely(task, button) {
 
       const a = meta.ownerBadgeAnim && meta.ownerBadgeAnim !== "none" ? ` ob-a-${escapeHtml(meta.ownerBadgeAnim)}` : "";
 
-      return `<span class="tag-owner ob-c-${escapeHtml(c)}${a}">♛ OWNER</span>`;
+      return `<span class="tag-owner ob-c-${escapeHtml(c)}${a}">${uiIcon('crown')} OWNER</span>`;
 
     }
 
@@ -3738,7 +3791,7 @@ async function runSafely(task, button) {
 
       const c = meta.haBadgeColor || "sky";
 
-      return `<span class="tag-mod ha-c-${escapeHtml(c)}">⚡ HEAD-ADMIN</span>`;
+      return `<span class="tag-mod ha-c-${escapeHtml(c)}">${uiIcon('bolt')} HEAD-ADMIN</span>`;
 
     }
 
@@ -3748,7 +3801,7 @@ async function runSafely(task, button) {
 
       if (!Object.prototype.hasOwnProperty.call(userMeta, uid)) {
 
-        userMeta[uid] = {
+        return {
 
           name: "Üye", handle: "@uye", flair: "", bio: "", badge: "", role: "user",
 
@@ -3783,7 +3836,7 @@ async function runSafely(task, button) {
 
       const hit = Object.entries(userMeta).find(([uid, m]) =>
 
-        uid.toLowerCase() === q || String(m.handle || '').toLowerCase() === withAt || String(m.name || '').toLowerCase() === q
+        uid.toLowerCase() === q || String(publicCodes[uid]||'').toLowerCase() === q || String(m.handle || '').toLowerCase() === withAt || String(m.name || '').toLowerCase() === q
 
       );
 
@@ -3853,7 +3906,7 @@ async function executeConsoleCommand(rawLine) {
   if(cmd==='/clearconsole'){document.getElementById('cmdTerminal').replaceChildren();return;}
   if(cmd==='/help') {
     const common=['/posts · Son gönderilerin kimlikleri','/whois @kullanıcı · Kullanıcı özeti','/warn @kullanıcı sebep · Resmî uyarı','/mute @kullanıcı dakika · Sustur','/unmute @kullanıcı · Susturmayı kaldır','/pin | /lockpost | /delpost gönderi_kimliği'];
-    const owner=['/headadmin @kullanıcı · Head-Admin ver/al','/myrank hide | auto | Master','/announce metin · /unannounce','/maintenance on mesaj | off','/lockdown on | off · /slowmode saniye','/broadcast metin · Resmî gönderi','/backup · Yönetim verilerini dışa aktar','/shadowban @kullanıcı · Hesabın etkileşimini kısıtla/aç','/setbadge | /setflair @kullanıcı metin','/sethours | /addhours @kullanıcı saat','/rename @kullanıcı yeni ad','/notify @kullanıcı|all mesaj','/boost gönderi_kimliği','/purge @kullanıcı · /deleteuser @kullanıcı','/banword kelime · /unbanword kelime','/setcd YYYY-MM-DDTHH:mm başlık','/clearlogs · /resetfeed confirm'];
+    const owner=['/headadmin @kullanıcı · Head-Admin ver/al','/myrank hide | auto | Master','/announce metin · /unannounce','/maintenance on mesaj | off','/lockdown on | off · /slowmode saniye','/broadcast metin · Resmî gönderi','/backup · Yönetim verilerini dışa aktar','/shadowban @kullanıcı · Hesabın etkileşimini kısıtla/aç','/setbadge | /setflair @kullanıcı metin','/sethours | /addhours @kullanıcı saat','/rename @kullanıcı yeni ad','/notify all|admins|YVX-ID mesaj · Resmî bildirim','/boost gönderi_kimliği','/purge @kullanıcı · /deleteuser @kullanıcı','/banword kelime · /unbanword kelime','/setcd YYYY-MM-DDTHH:mm başlık','/clearlogs · /resetfeed confirm'];
     [...common,...(isOwner()?owner:[])].forEach(t=>termPrint(t,'cmd-line-info'));return;
   }
   if(cmd==='/posts'){posts.slice(0,15).forEach(p=>termPrint(`${p.id} | ${p.authorHandle}: ${String(p.text).slice(0,50)}`));return;}
@@ -3907,10 +3960,7 @@ async function executeConsoleCommand(rawLine) {
     const value=Math.floor(hours*3600)+(cmd==='/addhours'?finiteCount(getMeta(uid).activeSeconds):0);
     await fb(`userMeta/${uid}/activeSeconds.json`,{method:'PUT',body:JSON.stringify(value)});getMeta(uid).activeSeconds=value;return ok('Aktif süre güncellendi.');
   }
-  if(cmd==='/notify') {
-    const text=args.slice(1).join(' ').trim();if(!text)throw new Error('Bildirim metni girin.');
-    const targets=args[0]==='all'?Object.keys(userMeta):[user()];targets.forEach(uid=>pushNotif(uid,'📢',`Yönetim: ${text}`,'home',''));return ok('Bildirimler gönderiliyor.');
-  }
+  if(cmd==='/notify') { const count=await officialNotify(args[0],args.slice(1).join(' '));return ok(`${count} resmî bildirim gönderildi.`); }
   if(['/pin','/boost','/lockpost'].includes(cmd)) {await setPostFlag(args[0],cmd==='/pin'?'pinned':cmd==='/boost'?'boosted':'commentsLocked');return ok('Gönderi güncellendi.');}
   if(cmd==='/delpost') {await deletePostById(args[0]);return ok('Gönderi silindi.');}
   if(cmd==='/purge'||cmd==='/resetfeed') {
@@ -3921,11 +3971,7 @@ async function executeConsoleCommand(rawLine) {
     if(!confirm(`${list.length} gönderi kalıcı olarak silinsin mi?`))return;
     for(const post of list)await deletePostById(post.id);return ok(`${list.length} gönderi silindi.`);
   }
-  if(cmd==='/deleteuser') {
-    const uid=user();if(roleOf(uid)==='owner')throw new Error('Site sahibi kapatılamaz.');
-    if(!confirm(`${getMeta(uid).handle} hesabının site erişimi kapatılsın mı?`))return;
-    await fb(`deleted/${uid}.json`,{method:'PUT',body:JSON.stringify({deletedAt:Date.now()})});return ok('Hesabın site erişimi kapatıldı.');
-  }
+  if(cmd==='/deleteuser') { const uid=user();if(await eraseUser(uid))return ok('Hesap kaldırıldı ve erişimi kapatıldı.');return; }
   if(cmd==='/banword'||cmd==='/unbanword') {
     const word=(args[0]||'').toLowerCase().slice(0,32);if(!word)throw new Error('Kelime girin.');
     const words=systemConfig.bannedWords||[];await saveConfig({bannedWords:cmd==='/banword'?[...new Set([...words,word])]:words.filter(w=>w!==word)});return ok('Kelime filtresi güncellendi.');
@@ -4228,9 +4274,9 @@ async function executeConsoleCommand(rawLine) {
 
       const styleLbl = document.getElementById('staffStyleLabel');
 
-      if (isOwner()) { staffBar.style.display = 'flex'; animSel.style.display = 'inline-block'; styleLbl.textContent = '♛ Owner Stili:'; }
+      if (isOwner()) { staffBar.style.display = 'flex'; animSel.style.display = 'inline-block'; styleLbl.innerHTML = uiIcon('crown')+' Owner Stili:'; }
 
-      else if (isHeadAdmin()) { staffBar.style.display = 'flex'; animSel.style.display = 'none'; animSel.value = 'none'; styleLbl.textContent = '⚡ Head-Admin Rengi:'; }
+      else if (isHeadAdmin()) { staffBar.style.display = 'flex'; animSel.style.display = 'none'; animSel.value = 'none'; styleLbl.innerHTML = uiIcon('bolt')+' Head-Admin Rengi:'; }
 
       else staffBar.style.display = 'none';
 
@@ -4244,7 +4290,7 @@ async function executeConsoleCommand(rawLine) {
 
       mobAdm.style.display = isStaff() ? 'inline-flex' : 'none';
 
-      mobAdm.textContent = isOwner() ? '♛' : '⚡';
+      mobAdm.innerHTML = uiIcon(isOwner()?'crown':'bolt');
 
 
 
@@ -4282,7 +4328,7 @@ async function executeConsoleCommand(rawLine) {
 
 
 
-      const unread = notifications.filter(n => !n.read).length;
+      const unread = notifications.filter(n => !n.read && !(n.linkType==='group'&&groupMuted(n.linkTarget))).length;
 
       const nb = document.getElementById('notifBadge');
 
@@ -4296,7 +4342,7 @@ async function executeConsoleCommand(rawLine) {
 
       document.getElementById('hubsBar').innerHTML = HUBS.map(h =>
 
-        `<button type="button" class="hub-pill ${activeHub === h ? 'active' : ''}" data-action="set-hub" data-hub="${h}">${h === 'Tümü' ? '🌐 Tümü' : '#' + h}</button>`
+        `<button type="button" class="hub-pill ${activeHub === h ? 'active' : ''}" data-action="set-hub" data-hub="${h}">${h === 'Tümü' ? 'Tümü' : '#' + h}</button>`
 
       ).join('');
 
@@ -4355,6 +4401,36 @@ async function executeConsoleCommand(rawLine) {
         star:'<path d="m12 3 3 6 6 .9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.9 9 9z"/>',
         back:'<path d="m14 5-7 7 7 7M7 12h14"/>',
         camera:'<path d="M4 6h4l2-3h4l2 3h4a1 1 0 0 1 1 1v13H3V7a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/>',
+        flame:'<path d="M12 22c-4 0-7-3-7-7 0-4 4-7 5-12 3 2 4 5 4 8 2-1 3-3 3-5 3 3 4 6 4 9 0 4-4 7-9 7z"/>',
+        crown:'<path d="m3 5 5 5 4-7 4 7 5-5-2 13H5zM6 21h12"/>',
+        palette:'<path d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 1.2-3.6 1 1 0 0 1 .6-1.8H18a3 3 0 0 0 3-3C21 7 17 3 12 3z"/><circle cx="7" cy="10" r=".8"/><circle cx="10" cy="6.5" r=".8"/><circle cx="15" cy="7" r=".8"/><circle cx="18" cy="11" r=".8"/>',
+        megaphone:'<path d="m3 10 7-1 10-5v16l-10-5-7-1zM7 15l2 6h4l-2-6M22 9v6"/>',
+        chart:'<path d="M3 3v18h18M7 17v-5m5 5V7m5 10V9"/>',
+        image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.5"/><path d="m3 18 6-6 4 4 3-3 5 5"/>',
+        link:'<path d="m10 13 4-4m-7 7-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m4 1 2-2a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0" transform="translate(2 0) scale(.85 1)"/>',
+        plus:'<path d="M12 4v16M4 12h16"/>',
+        clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+        edit:'<path d="m4 16 12-12 4 4-12 12H4zM14 6l4 4"/>',
+        copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>',
+        users:'<circle cx="9" cy="8" r="3"/><path d="M2 21v-2a7 7 0 0 1 14 0v2M17 5a3 3 0 0 1 0 6m1 4a5 5 0 0 1 4 5v1"/>',
+        bot:'<rect x="4" y="6" width="16" height="14" rx="4"/><path d="M12 3v3M2 11v4m20-4v4M8 15h8"/><circle cx="9" cy="11" r="1"/><circle cx="15" cy="11" r="1"/>',
+        check:'<path d="m5 12 4 4 10-10"/>',
+        checkCircle:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+        mute:'<path d="M3 9h4l5-5v16l-5-5H3zm13 0 5 6m0-6-5 6"/>',
+        volume:'<path d="M3 9h4l5-5v16l-5-5H3zm13 0a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/>',
+        file:'<path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8m-8 4h8"/>',
+        folder:'<path d="M3 5h7l2 3h9v12H3z"/>',
+        save:'<path d="M4 3h13l3 3v15H4zM8 3v6h8V3M8 21v-7h8v7"/>',
+        smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14a4 4 0 0 0 8 0M8 9h.1M16 9h.1"/>',
+        bolt:'<path d="m13 2-9 12h7l-1 8 10-12h-8z"/>',
+        shield:'<path d="M12 2 3 6v6c0 5 4 8 9 10 5-2 9-5 9-10V6z"/><path d="m8 12 3 3 5-6"/>',
+        warning:'<path d="m12 3 10 18H2zM12 9v5m0 3h.1"/>',
+        ban:'<circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/>',
+        paperclip:'<path d="m8 14 7-7a3 3 0 0 1 4 4l-9 9a5 5 0 0 1-7-7l10-10"/>',
+        download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',
+        upload:'<path d="M12 16V4m-5 5 5-5 5 5M4 16v5h16v-5"/>',
+        logout:'<path d="M11 4H4v16h7m3-12 4 4-4 4m-5-4h13"/>',
+        wrench:'<path d="M20 3a6 6 0 0 1-7 8L6 20a2 2 0 0 1-3-3l8-8A6 6 0 0 1 19 2l-4 4 3 3z"/>',
         close:'<path d="m6 6 12 12M6 18 18 6"/>'
       };
       return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths[name] || paths.reply}</svg>`;
@@ -4563,19 +4639,19 @@ async function executeConsoleCommand(rawLine) {
 
       const labels = [
 
-        isProfilePinned ? '<span class="label-pill">📌 Profilde Sabitlendi</span>' : '',
+        isProfilePinned ? `<span class="label-pill">${uiIcon('pin')} Profilde Sabitlendi</span>` : '',
 
-        p.pinned ? '<span class="label-pill">📌 Akışta Sabitlendi</span>' : '',
+        p.pinned ? `<span class="label-pill">${uiIcon('pin')} Akışta Sabitlendi</span>` : '',
 
-        p.boosted ? '<span class="label-pill boost">🚀 Öne Çıkan</span>' : '',
+        p.boosted ? `<span class="label-pill boost">${uiIcon('star')} Öne Çıkan</span>` : '',
 
-        isSchedFuture ? `<span class="label-pill sched">🕒 Zamanlandı (${new Date(p.scheduledFor).toLocaleString('tr-TR')})</span>` : '',
+        isSchedFuture ? `<span class="label-pill sched">${uiIcon('clock')} Zamanlandı (${new Date(p.scheduledFor).toLocaleString('tr-TR')})</span>` : '',
 
-        p.commentsLocked ? '<span class="label-pill locked">🔒 Yorumlar Kilitli</span>' : '',
+        p.commentsLocked ? `<span class="label-pill locked">${uiIcon('lock')} Yorumlar Kilitli</span>` : '',
 
         `<span class="label-pill">#${escapeHtml(p.hub || 'Genel')}</span>`,
 
-        (m.shadowbanned && isOwner()) ? '<span class="label-pill sb">⏸ Hesap kısıtlı</span>' : ''
+        (m.shadowbanned && isOwner()) ? `<span class="label-pill sb">${uiIcon('ban')} Hesap kısıtlı</span>` : ''
 
       ].filter(Boolean).join('');
 
@@ -4599,7 +4675,7 @@ async function executeConsoleCommand(rawLine) {
 
       const codeHtml = (p.codeBlock && p.codeBlock.code) ? `<div class="code-card"><div class="code-head"><span>&lt;/&gt; ${escapeHtml(p.codeBlock.lang)}</span><button type="button" class="btn-outline" style="padding:2px 8px;font-size:0.68rem;" data-action="copy-code" data-id="${escapeHtml(p.id)}">📋 Kopyala</button></div><pre class="code-pre">${escapeHtml(p.codeBlock.code)}</pre></div>` : '';
 
-      const attachHtml = (p.attachment && isSafeUrl(p.attachment.url)) ? `<a href="${escapeHtml(p.attachment.url)}" target="_blank" rel="noopener noreferrer" class="attach-card"><div style="min-width:0;"><div style="font-size:0.84rem;font-weight:700;">📎 ${escapeHtml(p.attachment.title)}</div><div style="font-size:0.72rem;color:var(--muted);">${escapeHtml(p.attachment.url)}</div></div><span style="color:var(--reply);font-weight:700;font-size:0.78rem;">Aç ↗</span></a>` : '';
+      const attachHtml = (p.attachment && isSafeUrl(p.attachment.url)) ? `<a href="${escapeHtml(p.attachment.url)}" target="_blank" rel="noopener noreferrer" class="attach-card"><div style="min-width:0;"><div style="font-size:0.84rem;font-weight:700;">${uiIcon('paperclip')} ${escapeHtml(p.attachment.title)}</div><div style="font-size:0.72rem;color:var(--muted);">${escapeHtml(p.attachment.url)}</div></div><span style="color:var(--reply);font-weight:700;font-size:0.78rem;">Aç ↗</span></a>` : '';
 
 
 
@@ -4619,7 +4695,7 @@ async function executeConsoleCommand(rawLine) {
 
           return `<button type="button" class="poll-opt ${my ? 'voted' : ''}" data-action="vote-poll" data-id="${escapeHtml(p.id)}" data-idx="${idx}">${voted ? `<div class="poll-bar" style="width:${pct}%;"></div>` : ''}<span style="position:relative;z-index:1;">${escapeHtml(o.text)} ${my ? '✓' : ''}</span>${voted ? `<span class="mono" style="position:relative;z-index:1;font-size:0.76rem;">%${pct}</span>` : ''}</button>`;
 
-        }).join('')}<div style="font-size:0.72rem;color:var(--muted);">📊 ${tot} oy</div></div>`;
+        }).join('')}<div style="font-size:0.72rem;color:var(--muted);">${uiIcon('chart')} ${tot} oy</div></div>`;
 
       }
 
@@ -4852,90 +4928,6 @@ async function executeConsoleCommand(rawLine) {
 
     /* ======================== GELİŞMİŞ DM (YANITLA, DÜZENLE, SİL, GÖRÜLDÜ) ======================== */
 
-    function renderDms() {
-
-      const contacts = Object.entries(userMeta).filter(([uid]) => uid !== currentUser.uid);
-
-      document.getElementById('dmContactsList').innerHTML = contacts.map(([uid, m]) =>
-
-        `<button type="button" class="split-btn ${activeDmUid === uid ? 'active' : ''}" data-action="select-dm" data-uid="${escapeHtml(uid)}"><span>👤</span><span>${escapeHtml(m.name)}</span></button>`
-
-      ).join('') || '<div style="font-size:0.78rem;color:var(--muted);padding:8px;">Henüz kişi yok.</div>';
-
-
-
-      const head = document.getElementById('dmActiveHeader'), box = document.getElementById('dmMessagesList');
-      const wasNearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 90;
-      const previousScroll = box.scrollTop;
-      const conversationChanged = box.dataset.conversation !== activeDmUid;
-      box.dataset.conversation = activeDmUid;
-
-      if (!activeDmUid) { head.textContent = 'Sohbet için kişi seçin'; box.innerHTML = ''; box._uxMessageHtml = ''; return; }
-
-
-
-      const target = getMeta(activeDmUid);
-
-      head.textContent = `${target.name} (${target.handle})`;
-
-      const tid = [currentUser.uid, activeDmUid].sort().join('__');
-
-      const msgs = dmsStore[tid] ? Object.values(dmsStore[tid]).sort((a,b) => a.at - b.at) : [];
-
-
-
-      // Karşıdan gelen okunmamış mesajları görüldü (seen: true) yap
-
-      msgs.forEach(m => {
-
-        if (hasSession() && activeView === 'dm' && !document.hidden && m.recipientUid === currentUser.uid && !m.seen && !m._markingSeen) {
-
-          m._markingSeen=true;
-          fb(`dms/${tid}/messages/${safeKey(m.id)}/seen.json`, { method:'PUT',body:'true' }).then(() => {m.seen=true;}).catch(() => {}).finally(() => {delete m._markingSeen;});
-
-        }
-
-      });
-
-
-
-      const messageHtml = msgs.map(m => {
-
-        const own = m.senderUid === currentUser.uid;
-
-        return `<div class="bubble ${own ? 'out' : 'in'}">
-
-          ${m.replyTo ? `<div class="dm-quote">↩ ${escapeHtml(m.replyTo.senderName)}: ${escapeHtml(m.replyTo.text)}</div>` : ''}
-
-          <div>${escapeHtml(m.text)} ${m.edited ? '<span style="font-size:0.65rem;opacity:0.7;">(düzenlendi)</span>' : ''}</div>
-
-          <div class="dm-meta-row">
-
-            <div>
-
-              <button type="button" class="dm-mini-act" data-action="dm-reply" data-id="${escapeHtml(m.id)}" title="Yanıtla">↩</button>
-
-              ${own ? `<button type="button" class="dm-mini-act" data-action="dm-edit" data-id="${escapeHtml(m.id)}" title="Düzenle">✏️</button><button type="button" class="dm-mini-act" data-action="dm-del" data-id="${escapeHtml(m.id)}" title="Sil">🗑</button>` : ''}
-
-            </div>
-
-            <span class="mono">${relTime(m.at)}${own ? (m.seen ? ' ✓✓' : ' ✓') : ''}</span>
-
-          </div>
-
-        </div>`;
-
-      }).join('') || '<div style="text-align:center;color:var(--muted);font-size:0.8rem;margin-top:20px;">İlk mesajı gönder.</div>';
-
-      if (box._uxMessageHtml !== messageHtml) {
-        box.innerHTML = messageHtml; box._uxMessageHtml = messageHtml;
-      }
-      if (conversationChanged || wasNearBottom) box.scrollTop = box.scrollHeight;
-      else box.scrollTop = previousScroll;
-
-    }
-
-
 
     function updateBadgePreviews() {
 
@@ -4960,11 +4952,12 @@ async function executeConsoleCommand(rawLine) {
     function renderProfile() {
 
       const uid = viewedUid || currentUser.uid, isOwn = uid === currentUser.uid, m = getMeta(uid);
+      if(!userMeta[uid]){viewedUid=currentUser.uid;return switchView('home');}
 
       if (lastProfileContentUid !== uid) { activeProfileTab = 'posts'; lastProfileContentUid = uid; uxPostLimits.delete('profileFeedList'); }
       const visiblePosts = getFilteredPosts(posts), ownPosts = visiblePosts.filter(p => p.authorUid === uid);
       const repostedPosts = visiblePosts.filter(p => (p.reposts || []).includes(uid));
-      let myPosts = activeProfileTab === 'reposts' ? repostedPosts : visiblePosts.filter(p => p.authorUid === uid || (p.reposts || []).includes(uid));
+      let myPosts = activeProfileTab === 'reposts' ? repostedPosts : ownPosts;
       document.querySelectorAll('[data-profile-tab]').forEach(button => button.setAttribute('aria-selected',String(button.dataset.profileTab === activeProfileTab)));
 
       if (m.pinnedPostId) {
@@ -4987,7 +4980,7 @@ async function executeConsoleCommand(rawLine) {
 
       document.getElementById('profileDispName').textContent = m.name;
 
-      document.getElementById('profileHandle').textContent = m.handle;
+      document.getElementById('profileHandle').innerHTML = `<span class="mono">${escapeHtml(publicCodes[uid]||'ID hazırlanıyor')}</span>${publicCodes[uid]?`<button class="id-copy" data-action="copy-user-code" data-uid="${escapeHtml(uid)}" title="ID kopyala" aria-label="ID kopyala">${uiIcon('copy')}</button>`:''}${onlineNow(uid)?'<span class="online-dot" title="Yakın zamanda aktif"></span>':''}`;
 
       document.getElementById('profilePostCount').textContent = `${ownPosts.length} gönderi · ${repostedPosts.length} repost`;
 
@@ -5009,7 +5002,7 @@ async function executeConsoleCommand(rawLine) {
 
         document.getElementById('profileXpBar').style.width = `${nextTierPct}%`;
 
-        document.getElementById('profileAchievements').innerHTML = getAchievements(uid).map(a => `<span class="tag-flair">${a}</span>`).join('');
+        document.getElementById('profileAchievements').innerHTML = getAchievements(uid).map(a => {const [emoji,...words]=a.split(' ');const k=({'🌱':'plus','💻':'file','📊':'chart','🔥':'flame','⏱':'clock','👑':'crown'})[emoji]||'star';return `<span class="tag-flair">${uiIcon(k)} ${escapeHtml(words.join(' '))}</span>`;}).join('');
 
       }
 
@@ -5046,7 +5039,7 @@ async function executeConsoleCommand(rawLine) {
 
       if (isOwn) {
 
-        act.innerHTML = `<button type="button" class="btn-outline" data-action="pick-avatar">📷 Fotoğraf</button><button type="button" class="btn-primary" data-action="toggle-profile-edit">✏️ Düzenle</button>`;
+        act.innerHTML = `<button type="button" class="btn-outline" data-action="pick-avatar">${uiIcon('camera')} Fotoğraf</button><button type="button" class="btn-primary" data-action="toggle-profile-edit">${uiIcon('edit')} Düzenle</button>`;
 
       } else {
 
@@ -5054,7 +5047,7 @@ async function executeConsoleCommand(rawLine) {
 
         const isBlk = personalFilters.blockedUids.includes(uid);
 
-        act.innerHTML = `<button type="button" class="btn-primary" data-action="toggle-follow" data-uid="${escapeHtml(uid)}">${followList.includes(uid) ? 'Takipte' : 'Takip Et'}</button><button type="button" class="btn-outline" data-action="select-dm" data-uid="${escapeHtml(uid)}">✉️ DM</button><button type="button" class="btn-outline btn-danger" data-action="toggle-block" data-uid="${escapeHtml(uid)}">${isBlk ? 'Engeli Kaldır' : '🚫 Engelle'}</button>`;
+        act.innerHTML = `<button type="button" class="btn-primary" data-action="toggle-follow" data-uid="${escapeHtml(uid)}">${followList.includes(uid) ? 'Takipte' : 'Takip Et'}</button><button type="button" class="btn-outline" data-action="select-dm" data-uid="${escapeHtml(uid)}">${uiIcon('mail')} DM</button><button type="button" class="btn-outline btn-danger" data-action="toggle-block" data-uid="${escapeHtml(uid)}">${isBlk ? 'Engeli Kaldır' : uiIcon('ban')+' Engelle'}</button>`;
 
       }
 
@@ -5068,19 +5061,19 @@ async function executeConsoleCommand(rawLine) {
 
         modBar.innerHTML = `<span style="font-size:0.74rem;font-weight:700;color:#f87171;">${isOwner() ? 'Owner:' : 'Head-Admin:'}</span>
 
-          <button type="button" class="btn-outline" data-action="mute-u" data-uid="${escapeHtml(uid)}" data-min="5">🔇 5dk</button>
+          <button type="button" class="btn-outline" data-action="mute-u" data-uid="${escapeHtml(uid)}" data-min="5">${uiIcon('mute')} 5dk</button>
 
-          <button type="button" class="btn-outline" data-action="mute-u" data-uid="${escapeHtml(uid)}" data-min="15">🔇 15dk</button>
+          <button type="button" class="btn-outline" data-action="mute-u" data-uid="${escapeHtml(uid)}" data-min="15">${uiIcon('mute')} 15dk</button>
 
-          <button type="button" class="btn-outline" data-action="mute-u" data-uid="${escapeHtml(uid)}" data-min="0">🔊 Aç</button>
+          <button type="button" class="btn-outline" data-action="mute-u" data-uid="${escapeHtml(uid)}" data-min="0">${uiIcon('volume')} Aç</button>
 
-          ${isOwner() ? `<button type="button" class="btn-outline" data-action="toggle-mod" data-uid="${escapeHtml(uid)}">${m.role === 'head-admin' ? 'HA Al' : '⚡ Head-Admin'}</button><button type="button" class="btn-outline" data-action="toggle-sb" data-uid="${escapeHtml(uid)}">⏸ Kısıtla</button>` : ''}`;
+          ${isOwner() ? `<button type="button" class="btn-outline" data-action="toggle-mod" data-uid="${escapeHtml(uid)}">${m.role === 'head-admin' ? 'HA Al' : uiIcon('bolt')+' Head-Admin'}</button><button type="button" class="btn-outline" data-action="toggle-sb" data-uid="${escapeHtml(uid)}">${uiIcon('ban')} Kısıtla</button>` : ''}`;
 
       } else modBar.style.display = 'none';
 
 
 
-      renderPostList('profileFeedList',myPosts,activeProfileTab === 'reposts' ? 'Henüz repost yok.' : 'Henüz gönderi veya repost yok.',m.pinnedPostId || '',{repostedBy:uid});
+      renderPostList('profileFeedList',myPosts,activeProfileTab === 'reposts' ? 'Henüz repost yok.' : 'Henüz gönderi yok.',m.pinnedPostId || '',{repostedBy:uid});
 
     }
 
@@ -5090,7 +5083,7 @@ async function executeConsoleCommand(rawLine) {
 
       if (!isStaff()) { document.getElementById('view-admin').style.display = 'none'; return; }
 
-      document.getElementById('adminTitle').textContent = isOwner() ? '♛ Owner Yönetim & Komut Merkezi' : '⚡ Head-Admin Paneli';
+      document.getElementById('adminTitle').innerHTML = isOwner()?uiIcon('crown')+' Owner Yönetim &amp; Komut Merkezi':uiIcon('bolt')+' Head-Admin Paneli';
 
       document.querySelectorAll('.owner-only').forEach(el => el.style.display = isOwner() ? 'block' : 'none');
 
@@ -5128,7 +5121,7 @@ async function executeConsoleCommand(rawLine) {
 
       const chips = isOwner()
 
-        ? ['/help', '/posts', '/myrank hidden', '/myrank Master', '/maintenance on ', '/maintenance off', '/backup', '/warn @', '/broadcast ', '/lockdown on', '/sethours @', '/headadmin @']
+        ? ['/help', '/posts', '/myrank hidden', '/myrank Master', '/maintenance on ', '/maintenance off', '/backup', '/warn @', '/broadcast ', '/lockdown on', '/sethours @', '/headadmin @','/notify all ','/notify admins ','/deleteuser ']
 
         : ['/help', '/posts', '/whois @', '/warn @', '/mute @', '/unmute @', '/pin ', '/lockpost ', '/delpost '];
 
@@ -5148,13 +5141,13 @@ async function executeConsoleCommand(rawLine) {
 
         return `<div class="admin-row">
 
-          <div><strong>${escapeHtml(m.name)}</strong> ${buildRankBadgeHtml(m)} ${m.role === 'head-admin' ? buildHeadAdminBadgeHtml(m) : ''} <span style="color:var(--muted);font-size:0.76rem;">${escapeHtml(m.handle)}</span> ${m.shadowbanned ? '👻' : ''} ${isMuted(uid) ? '🔇' : ''}</div>
+          <div><strong>${escapeHtml(m.name)}</strong> ${buildRankBadgeHtml(m)} ${m.role === 'head-admin' ? buildHeadAdminBadgeHtml(m) : ''} <span style="color:var(--muted);font-size:0.76rem;">${escapeHtml(m.handle)}</span> ${m.shadowbanned ? uiIcon('ban') : ''} ${isMuted(uid) ? uiIcon('mute') : ''}</div>
 
           <div style="display:flex;gap:5px;flex-wrap:wrap;">
 
-            ${canTouch ? `<button type="button" class="btn-outline" data-action="mute-u" data-uid="${escapeHtml(uid)}" data-min="5">🔇 5dk</button><button type="button" class="btn-outline" data-action="mute-u" data-uid="${escapeHtml(uid)}" data-min="15">🔇 15dk</button><button type="button" class="btn-outline" data-action="mute-u" data-uid="${escapeHtml(uid)}" data-min="0">🔊 Aç</button>` : ''}
+            ${canTouch ? `<button type="button" class="btn-outline" data-action="mute-u" data-uid="${escapeHtml(uid)}" data-min="5">${uiIcon('mute')} 5dk</button><button type="button" class="btn-outline" data-action="mute-u" data-uid="${escapeHtml(uid)}" data-min="15">${uiIcon('mute')} 15dk</button><button type="button" class="btn-outline" data-action="mute-u" data-uid="${escapeHtml(uid)}" data-min="0">${uiIcon('volume')} Aç</button>` : ''}
 
-            ${isOwner() ? `<button type="button" class="btn-outline" data-action="toggle-mod" data-uid="${escapeHtml(uid)}">${m.role === 'head-admin' ? 'HA Al' : '⚡ HA'}</button><button type="button" class="btn-outline" data-action="toggle-sb" data-uid="${escapeHtml(uid)}">👻</button><button type="button" class="btn-outline btn-danger" data-action="del-account" data-uid="${escapeHtml(uid)}">Erişimi kapat</button>` : ''}
+            ${isOwner() ? `<button type="button" class="btn-outline" data-action="toggle-mod" data-uid="${escapeHtml(uid)}">${m.role === 'head-admin' ? 'HA Al' : uiIcon('bolt')+' HA'}</button><button type="button" class="btn-outline" data-action="toggle-sb" data-uid="${escapeHtml(uid)}">${uiIcon('ban')}</button><button type="button" class="btn-outline btn-danger" data-action="del-account" data-uid="${escapeHtml(uid)}">Hesabı sil</button>` : ''}
 
           </div>
 
@@ -5168,7 +5161,7 @@ async function executeConsoleCommand(rawLine) {
 
         <div class="admin-row">
 
-          <div><strong>🚩 ${escapeHtml(r.reason)}</strong><div style="font-size:0.74rem;color:var(--muted);">Raporlayan: ${escapeHtml(r.reporterHandle)}</div></div>
+          <div><strong>${uiIcon('flag')} ${escapeHtml(r.reason)}</strong><div style="font-size:0.74rem;color:var(--muted);">Raporlayan: ${escapeHtml(r.reporterHandle)}</div></div>
 
           <div style="display:flex;gap:5px;">
 
@@ -5182,9 +5175,10 @@ async function executeConsoleCommand(rawLine) {
 
 
 
+      const feedbackPanel=$v('admin-tab-reports'); feedbackPanel.insertAdjacentHTML('beforeend',`<div class="admin-card"><strong>${uiIcon('bot')} YigvexBot · Geri bildirimler</strong>${Object.entries(botFeedback).sort((a,b)=>b[1].at-a[1].at).map(([id,f])=>`<div class="admin-row"><div><strong>${f.kind==='report'?'Şikâyet':'Öneri'} · ${escapeHtml(userMeta[f.uid]?.name||'Kaldırılan hesap')}</strong><div style="white-space:pre-wrap;overflow-wrap:anywhere">${escapeHtml(f.text)}</div><small>${escapeHtml(relTime(f.at))}</small></div><button class="btn-outline" data-action="dismiss-bot-feedback" data-id="${escapeHtml(id)}">Kapat</button></div>`).join('')||'<p style="color:var(--muted);font-size:.8rem">Yeni bildirim yok.</p>'}</div>`);
       if (isOwner()) {
 
-        document.getElementById('btnLockdown').textContent = systemConfig.lockdown ? '🔓 Kapat' : '🔒 Aç';
+        document.getElementById('btnLockdown').innerHTML = systemConfig.lockdown ? uiIcon('unlock')+' Kapat' : uiIcon('lock')+' Aç';
 
         if (!document.getElementById('maintMsgInput').dataset.dirty && document.activeElement?.id !== 'maintMsgInput') document.getElementById('maintMsgInput').value = systemConfig.maintenanceMessage || '';
 
@@ -5244,11 +5238,7 @@ async function executeConsoleCommand(rawLine) {
 
       renderPostList('bookmarksList', getFilteredPosts(posts).filter(p => (p.bookmarks||[]).includes(currentUser.uid)), 'Kaydettiğin gönderiler burada görünecek.');
 
-      document.getElementById('notificationsList').innerHTML = notifications.map(n =>
-
-        `<div class="admin-row" style="background:${n.read ? 'transparent' : 'rgba(29,155,240,0.08)'};"><div><div style="font-size:.85rem;margin-bottom:4px;"><strong>${escapeHtml(getMeta(n.senderUid).name)}</strong> <span style="color:var(--muted);">${escapeHtml(getMeta(n.senderUid).handle)}</span> ${roleOf(n.senderUid) === 'owner' ? buildOwnerBadgeHtml(getMeta(n.senderUid)) : roleOf(n.senderUid) === 'head-admin' ? buildHeadAdminBadgeHtml(getMeta(n.senderUid)) : ''}</div><span>${escapeHtml(n.icon)}</span> ${escapeHtml(n.message)}</div><span class="mono" style="font-size:0.72rem;color:var(--muted);">${relTime(n.at)}</span></div>`
-
-      ).join('') || '<div style="padding:30px;text-align:center;color:var(--muted);">Bildirim yok.</div>';
+      renderNotificationsV4();
 
       if (activeView === 'leaderboard') renderLeaderboard();
 
@@ -5308,10 +5298,11 @@ async function executeConsoleCommand(rawLine) {
 
       if (['login','register','logout','reset-password','recover-account','cancel-recovery','copy-recovery-code'].includes(act)) return handleGateAction(act);
       if (!hasSession()) return showToast('Önce giriş yapın.');
+      if(await handleSocialAction(act,btn))return;
       if (STAFF_ACTIONS.has(act) && !isStaff()) return showToast('Bu işlem için yönetim yetkisi gerekiyor.');
       if (OWNER_ACTIONS.has(act) && !isOwner()) return showToast('Bu işlem yalnızca site sahibine açıktır.');
 
-      if (act === 'nav') return switchView(btn.getAttribute('data-view'));
+      if (act === 'nav') {const view=btn.getAttribute('data-view');switchView(view);if(view==='dm'){await loadGroups();if(activeDmUid)await loadConversation();renderDms();scheduleSync(500);}return;}
       if (act === 'open-post') {
         const nested=e.target.closest('a,button,input,textarea,select,iframe,[contenteditable="true"]');
         if(btn.tagName==='ARTICLE' && nested && nested!==btn)return;
@@ -5329,7 +5320,7 @@ async function executeConsoleCommand(rawLine) {
 
       if (act === 'open-my-profile') { prevView = activeView; viewedUid = currentUser.uid; return switchView('profile'); }
 
-      if (act === 'open-profile') { prevView = activeView; viewedUid = btn.getAttribute('data-uid'); return switchView('profile'); }
+      if (act === 'open-profile') { prevView = activeView; viewedUid = btn.getAttribute('data-uid'); if(!userMeta[viewedUid])return showToast('Bu profil artık mevcut değil.'); return switchView('profile'); }
 
       if (act === 'open-handle') {
 
@@ -5568,14 +5559,7 @@ async function executeConsoleCommand(rawLine) {
       }
 
 
-      if (act === 'toggle-follow') {
-
-        const uid = btn.getAttribute('data-uid'); followList = followList.includes(uid) ? followList.filter(x => x !== uid) : [...followList, uid];
-        localStorage.setItem(userStorageKey('yigvex_follow_v2'),JSON.stringify(followList));
-
-        return renderAll();
-
-      }
+      if(act==='toggle-follow'){await toggleFollowV4(safeKey(btn.dataset.uid));return;}
 
       if (act === 'toggle-block') {
 
@@ -5672,54 +5656,9 @@ async function executeConsoleCommand(rawLine) {
 
       /* DM AKSİYONLARI */
 
-      if (act === 'select-dm') { activeDmUid=safeKey(btn.dataset.uid);dmsStore={};dmReplyObj=null;dmEditMsgId=null;document.getElementById('dmMsgInput').value='';document.getElementById('dmComposeBar').style.display='none';switchView('dm');await loadConversation();scheduleSync();return; }
-
-      if (act === 'dm-cancel-mode') { dmReplyObj = null; dmEditMsgId = null; document.getElementById('dmComposeBar').style.display = 'none'; document.getElementById('dmMsgInput').value = ''; return; }
-
-      if (act === 'dm-reply' || act === 'dm-edit' || act === 'dm-del') {
-
-        const tid = [currentUser.uid, activeDmUid].sort().join('__'), mid = btn.getAttribute('data-id');
-
-        const msg = dmsStore[tid] && dmsStore[tid][mid]; if (!msg) return;
-
-        if (act === 'dm-del' && msg.senderUid === currentUser.uid) {
-
-          await fb(`dms/${tid}/messages/${safeKey(mid)}.json`, { method: 'DELETE' });
-          delete dmsStore[tid][mid];
-
-          return renderDms();
-
-        }
-
-        if (act === 'dm-reply') {
-
-          dmEditMsgId = null; dmReplyObj = { id: mid, senderName: msg.senderName, text: msg.text.slice(0, 70) };
-
-          document.getElementById('dmComposeText').textContent = `↩ Yanıtlanıyor: ${dmReplyObj.text}`;
-
-          document.getElementById('dmComposeBar').style.display = 'flex';
-
-          document.getElementById('dmMsgInput').focus();
-
-        }
-
-        if (act === 'dm-edit' && msg.senderUid === currentUser.uid) {
-
-          dmReplyObj = null; dmEditMsgId = mid;
-
-          document.getElementById('dmComposeText').textContent = '✏️ Mesaj düzenleniyor...';
-
-          document.getElementById('dmComposeBar').style.display = 'flex';
-
-          const inp = document.getElementById('dmMsgInput'); inp.value = msg.text; inp.focus();
-
-        }
-
-        return;
-
-      }
-
-
+      if(act==='select-dm')return chooseChat(safeKey(btn.dataset.uid));
+      if(act==='dm-cancel-mode'){clearCompose();return;}
+      if(['dm-reply','dm-edit','dm-del','dm-jump'].includes(act))return messageAction(act,btn.dataset.id);
 
       if (act === 'mark-notifs-read') {
         const unread=notifications.filter(n=>!n.read);await Promise.all(unread.map(n=>fb(`notifications/${currentUser.uid}/${n.id}/read.json`,{method:'PUT',body:'true'})));
@@ -5747,11 +5686,7 @@ async function executeConsoleCommand(rawLine) {
       if (act === 'mute-u') {const minutes=Number(btn.dataset.min);await moderateUser(btn.dataset.uid,'mutedUntil',minutes>0?Date.now()+minutes*60000:0);return renderAll();}
       if (act === 'toggle-mod') {await changeRole(btn.dataset.uid);return renderAll();}
       if (act === 'toggle-sb') {const uid=btn.dataset.uid;await moderateUser(uid,'shadowbanned',!getMeta(uid).shadowbanned);return renderAll();}
-      if (act === 'del-account') {
-        const uid=safeKey(btn.dataset.uid);if(roleOf(uid)==='owner')throw new Error('Site sahibinin erişimi kapatılamaz.');
-        if(!confirm(`${getMeta(uid).handle} hesabının site erişimi kapatılsın mı?`))return;
-        await fb(`deleted/${uid}.json`,{method:'PUT',body:JSON.stringify({deletedAt:Date.now()})});return showToast('Hesabın site erişimi kapatıldı.');
-      }
+      if (act==='del-account') { if(await eraseUser(safeKey(btn.dataset.uid)))showToast('Hesap kalıcı olarak kaldırıldı.');return; }
       if (act === 'toggle-lockdown') {await saveConfig({lockdown:!systemConfig.lockdown});return renderAdmin();}
       if (act === 'save-maint') {
         await saveConfig({maintenanceMessage:document.getElementById('maintMsgInput').value.trim().slice(0,160)||'Yigvex bakımda.',maintenanceEnabled:btn.dataset.enable==='1'});
@@ -5819,6 +5754,8 @@ async function executeConsoleCommand(rawLine) {
       assertSession();const epoch=sessionEpoch,uid=currentUser.uid,file=e.target.files?.[0];if(!file)return;const avatar=await compressImage(file,160,.8);
       assertSameSession(epoch,uid);await saveProfilePatch({avatar});e.target.value='';updateUI();renderAll();showToast('Fotoğraf kaydedildi.');
     }));
+    document.getElementById('dmSearch').addEventListener('input',()=>renderDms());
+    document.getElementById('dmMsgInput').addEventListener('input',()=>sendTyping());
     document.getElementById('dmSendForm').addEventListener('submit',e=>{e.preventDefault();runSafely(sendDm,document.querySelector('#dmSendForm button[type="submit"]'));});
     ['gateName','gateEmail','gateAccPass','gateAccessPass','gateRecoveryCode'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();handleLogin(recoveryMode?'recover':'login');}}));
     ['maintMsgInput','annInput','cdTitleInp','cdDateInp'].forEach(id=>document.getElementById(id).addEventListener('input',e=>e.target.dataset.dirty='1'));
@@ -5870,7 +5807,7 @@ async function executeConsoleCommand(rawLine) {
     document.querySelectorAll('input,textarea').forEach(el=>{if(!el.labels?.length&&!el.hasAttribute('aria-label'))el.setAttribute('aria-label',el.placeholder||'Metin alanı');});
     setInterval(()=>{
       if(document.hidden)return;
-      document.getElementById('cdCardTitle').textContent=systemConfig.countdownTitle||'Etkinlik geri sayımı';
+      document.getElementById('cdCardTitle').innerHTML=uiIcon('clock')+' '+escapeHtml(String(systemConfig.countdownTitle||'Etkinlik geri sayımı').replace(/^⏳\s*/,''));
       const diff=Math.max(0,(Date.parse(systemConfig.countdownTarget)||0)-Date.now()),pad=n=>String(n).padStart(2,'0');
       document.getElementById('cdD').textContent=pad(Math.floor(diff/86400000));document.getElementById('cdH').textContent=pad(Math.floor(diff%86400000/3600000));
       document.getElementById('cdM').textContent=pad(Math.floor(diff%3600000/60000));document.getElementById('cdS').textContent=pad(Math.floor(diff%60000/1000));
