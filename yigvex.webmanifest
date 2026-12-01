@@ -1,0 +1,26 @@
+{
+  "id": "./yigvex.html",
+  "name": "Yigvex",
+  "short_name": "Yigvex",
+  "lang": "tr",
+  "description": "Sosyal akış, topluluk ve mesajlaşma",
+  "start_url": "./yigvex.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "icons": [
+    {
+      "src": "./yigvex-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./yigvex-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

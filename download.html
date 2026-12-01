@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09090b">
+<title>Yigvex | Mobil uygulamayı yükle</title>
+<link rel="icon" href="./yigvex-icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./yigvex-icon-180.png">
+<style>
+:root{color-scheme:dark;--bg:#09090b;--panel:#111115;--border:#28282d;--text:#f1f1f3;--muted:#a3a3ad}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}a{color:inherit}main{max-width:580px;margin:auto;padding:max(24px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(36px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}.back{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;color:var(--muted);text-decoration:none;padding:8px 0}.hero{text-align:center;padding:32px 0 24px}.hero img{width:84px;height:84px;border-radius:22px;border:1px solid #3c3c42;box-shadow:0 8px 24px #0005}.hero h1{margin:12px 0 5px;font-size:2rem;letter-spacing:-.06em}.hero p{margin:0;color:var(--muted);font-size:.94rem}.card{background:var(--panel);border:1px solid var(--border);border-radius:22px;padding:20px;margin:12px 0}.row{display:flex;align-items:center;gap:12px}.platform{width:42px;height:42px;border-radius:12px;background:#222227;display:grid;place-items:center;flex-shrink:0}.platform svg{width:24px;height:24px}h2{margin:0;font-size:1.1rem}.tag{color:var(--muted);font-size:.78rem;margin-top:2px}.button{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:48px;padding:12px 14px;text-decoration:none;font-size:.93rem;font-weight:700;border-radius:14px;border:1px solid #424249;background:transparent;color:var(--text);margin-top:15px;cursor:pointer}.primary{background:#f1f1f3;color:#131315;border-color:#f1f1f3}.button[aria-disabled="true"]{opacity:.5;cursor:default;pointer-events:none}.button:hover:not([aria-disabled="true"]){opacity:.88}.button:focus-visible,.back:focus-visible{outline:2px solid #82b9ff;outline-offset:4px}.caption{color:var(--muted);font-size:.83rem;margin:12px 0 0}.steps{padding-left:22px;color:#d4d4d8;font-size:.88rem;margin:14px 0 0}.steps li+li{margin-top:7px}.info{margin-top:22px;color:var(--muted);font-size:.8rem;text-align:center}.retry{border:0;background:none;color:#e2e2e6;text-decoration:underline;font:inherit;cursor:pointer;margin-left:5px}.button svg{width:18px;height:18px}small{display:block} [hidden]{display:none!important}
+</style>
+</head>
+<body><main>
+<a class="back" href="./yigvex.html">← Yigvex'e dön</a>
+<header class="hero"><img src="./yigvex-icon-192.png" width="84" height="84" alt="Yigvex"><h1>Yigvex Mobile</h1><p>Sosyal hayatın her an yanında.</p></header>
+<section class="card" aria-labelledby="android-title">
+<div class="row"><span class="platform" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0v5H4zM7 6 5 3m12 3 2-3"/><circle cx="8" cy="11" r=".6"/><circle cx="16" cy="11" r=".6"/></svg></span><div><h2 id="android-title">Android</h2><div class="tag">APK · Doğrudan indirme</div></div></div>
+<a id="apkLink" class="button primary" download="Yigvex-Android-Test.apk" aria-disabled="true" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Android için indir</a>
+<p class="caption" id="apkStatus" role="status">APK bağlantısı kontrol ediliyor…</p><button class="retry" id="apkRetry" hidden>Tekrar kontrol et</button>
+<ol class="steps"><li>APK dosyasını indir. ZIP çıkartmana gerek yok.</li><li>Tarayıcının indirme bildiriminden dosyayı aç.</li><li>Android kurulum ekranında onay ver. Yalnızca güvendiğin bu kaynaktan kuruluma izin ver.</li></ol>
+<noscript><p class="caption">Otomatik bağlantı kontrolü için JavaScript'i aç. APK yayımlandıysa <a href="./Yigvex-Android-Test.apk" download>doğrudan indir</a>.</p></noscript>
+</section>
+<section class="card" aria-labelledby="ios-title">
+<div class="row"><span class="platform" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/></svg></span><div><h2 id="ios-title">iPhone / iPad</h2><div class="tag">Web uygulaması · Ücretsiz</div></div></div>
+<ol class="steps"><li>iPhone veya iPad'de Safari ile Yigvex'i aç.</li><li>Paylaş düğmesine dokun. Gerekirse önce sayfa menüsünü aç.</li><li><strong>Ana Ekrana Ekle</strong> seçeneğine dokun.</li><li>Varsa <strong>Web Uygulaması Olarak Aç</strong> seçeneğini etkinleştir ve Ekle'ye dokun.</li></ol>
+<a class="button" href="./yigvex.html">Yigvex'i aç <span aria-hidden="true">→</span></a>
+<p class="caption">Bu seçenek App Store uygulaması değil, ana ekrandan açılan web uygulamasıdır. Kullanmak için internet gerekir.</p>
+</section>
+<p class="info">Aynı Yigvex hesabını ve veritabanını kullan. Yeni hesap açman gerekmez.<br>Android paketi: test sürümü. Web arayüzü: V5.3.</p>
+</main>
+<script>
+const link=document.getElementById('apkLink'),statusText=document.getElementById('apkStatus'),retry=document.getElementById('apkRetry');
+const apk=new URL('./Yigvex-Android-Test.apk',location.href);
+async function checkApk(){link.removeAttribute('href');link.setAttribute('aria-disabled','true');link.tabIndex=-1;retry.hidden=true;statusText.textContent='APK bağlantısı kontrol ediliyor…';try{const r=await fetch(apk,{method:'HEAD',cache:'no-store'});const mime=(r.headers.get('content-type')||'').toLowerCase();if(!r.ok||mime.includes('text/html')||mime.includes('application/json'))throw Error('unavailable');link.href=apk.href;link.removeAttribute('aria-disabled');link.tabIndex=0;statusText.textContent='APK hazır. Doğrudan indirebilirsin.';}catch(e){statusText.textContent='Android APK henüz yayımlanmamış veya bağlantı kurulamıyor.';retry.hidden=false;}}
+retry.addEventListener('click',checkApk);checkApk();
+</script>
+</body></html>
