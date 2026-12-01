@@ -1,0 +1,5 @@
+Yigvex Android kaynak proje — yerel kontroller
+Java kaynağı JDK derleyici ayrıştırıcısıyla sözdizimi kontrolünden geçti (Android sınıfları derlenmedi).
+Android manifest, kaynak XML dosyaları ve GitHub Actions YAML ayrıştırıldı.
+Mevcut V5.1 HTML kaynak kodundan Durum sayfası ve navigasyon bağlantıları kaldırıldı; Node.js sözdizimi kontrolü geçti. Favicon köşeleri şeffaf ve kuş korunuyor.
+Chromium test sayfası ortamın yönetici politikası nedeniyle açılamadı; bu kontrol başarılı sayılmadı. Android SDK/Gradle ve dış ağ yok; APK oluşturulmadı, GitHub Actions çalıştırılmadı, fiziksel cihaz/Firebase/Vercel testi yapılmadı.
