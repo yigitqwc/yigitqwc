@@ -16,10 +16,10 @@
 <header class="hero"><img src="./yigvex-icon-192.png" width="84" height="84" alt="Yigvex"><h1>Yigvex Mobile</h1><p>Sosyal hayatın her an yanında.</p></header>
 <section class="card" aria-labelledby="android-title">
 <div class="row"><span class="platform" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0v5H4zM7 6 5 3m12 3 2-3"/><circle cx="8" cy="11" r=".6"/><circle cx="16" cy="11" r=".6"/></svg></span><div><h2 id="android-title">Android</h2><div class="tag">APK · Doğrudan indirme</div></div></div>
-<a id="apkLink" class="button primary" download="Yigvex-Android-Test.apk" aria-disabled="true" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Android için indir</a>
-<p class="caption" id="apkStatus" role="status">APK bağlantısı kontrol ediliyor…</p><button class="retry" id="apkRetry" hidden>Tekrar kontrol et</button>
+<a id="apkLink" class="button primary" href="./Yigvex-Android-Test.apk" download="Yigvex-Android-Test.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Android için indir</a>
+<p class="caption">Doğrudan APK bağlantısı. Dosya bulunamazsa APK yayını henüz tamamlanmamış olabilir.</p>
 <ol class="steps"><li>APK dosyasını indir. ZIP çıkartmana gerek yok.</li><li>Tarayıcının indirme bildiriminden dosyayı aç.</li><li>Android kurulum ekranında onay ver. Yalnızca güvendiğin bu kaynaktan kuruluma izin ver.</li></ol>
-<noscript><p class="caption">Otomatik bağlantı kontrolü için JavaScript'i aç. APK yayımlandıysa <a href="./Yigvex-Android-Test.apk" download>doğrudan indir</a>.</p></noscript>
+
 </section>
 <section class="card" aria-labelledby="ios-title">
 <div class="row"><span class="platform" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/></svg></span><div><h2 id="ios-title">iPhone / iPad</h2><div class="tag">Web uygulaması · Ücretsiz</div></div></div>
@@ -29,10 +29,5 @@
 </section>
 <p class="info">Aynı Yigvex hesabını ve veritabanını kullan. Yeni hesap açman gerekmez.<br>Android paketi: test sürümü. Web arayüzü: V5.3.</p>
 </main>
-<script>
-const link=document.getElementById('apkLink'),statusText=document.getElementById('apkStatus'),retry=document.getElementById('apkRetry');
-const apk=new URL('./Yigvex-Android-Test.apk',location.href);
-async function checkApk(){link.removeAttribute('href');link.setAttribute('aria-disabled','true');link.tabIndex=-1;retry.hidden=true;statusText.textContent='APK bağlantısı kontrol ediliyor…';try{const r=await fetch(apk,{method:'HEAD',cache:'no-store'});const mime=(r.headers.get('content-type')||'').toLowerCase();if(!r.ok||mime.includes('text/html')||mime.includes('application/json'))throw Error('unavailable');link.href=apk.href;link.removeAttribute('aria-disabled');link.tabIndex=0;statusText.textContent='APK hazır. Doğrudan indirebilirsin.';}catch(e){statusText.textContent='Android APK henüz yayımlanmamış veya bağlantı kurulamıyor.';retry.hidden=false;}}
-retry.addEventListener('click',checkApk);checkApk();
-</script>
+
 </body></html>
